@@ -1,6 +1,7 @@
 export type SdaOrigin = 'hayati' | 'non-hayati'
 export type SdaRenewability = 'dapat-diperbarui' | 'tidak-dapat-diperbarui'
 export type UsageCategory = 'Pangan' | 'Sandang' | 'Papan' | 'Energi & Transportasi'
+export type GameKey = 'wheel' | 'detective' | 'matching' | 'quiz'
 
 export const originLabels: Record<SdaOrigin, string> = {
   hayati: 'SDA Hayati (Biotik)',
