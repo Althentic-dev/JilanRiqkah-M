@@ -39,7 +39,7 @@ export function OfflineNotice({ className }: { className?: string }) {
     >
       <WifiOff className="mt-0.5 h-4 w-4 shrink-0 text-warning" aria-hidden="true" />
       <span>
-        <strong>Mode Offline</strong> — Semua data tetap tersimpan aman di perangkat ini.
+        <strong>Mode Offline</strong>: semua data tetap tersimpan aman di perangkat ini.
       </span>
     </div>
   )

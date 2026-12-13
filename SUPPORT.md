@@ -4,7 +4,7 @@ Butuh bantuan menggunakan atau mengembangkan NusaAlam? Mulai dari sini.
 
 ## Dokumentasi
 
-- **README:** [README.md](./README.md) — ringkasan fitur, tech stack, dan cara menjalankan.
+- **README:** [README.md](./README.md): ringkasan fitur, tech stack, dan cara menjalankan.
 - **Dokumen teknis:** folder [`docs/`](./docs/) berisi modul ajar, konteks, arsitektur, PRD, desain, spesifikasi, dan alur kerja.
 - **Aplikasi live:** https://althentic-dev.github.io/JilanRiqkah-M/
 - **Panduan internal aplikasi:** buka halaman **Mode Guru** di aplikasi untuk skenario mengajar, kunci jawaban, dan rubrik.
@@ -13,9 +13,9 @@ Butuh bantuan menggunakan atau mengembangkan NusaAlam? Mulai dari sini.
 
 1. **Cari dulu** di issue yang sudah ada: https://github.com/Althentic-dev/JilanRiqkah-M/issues
 2. Jika belum ada, buka issue baru dan pilih kategori yang sesuai:
-   - **Bug** — sertakan langkah reproduksi, browser/perangkat, versi aplikasi (halaman Pengaturan), dan screenshot bila ada.
-   - **Fitur/ide** — jelaskan masalah yang ingin diselesaikan, bukan hanya solusinya.
-   - **Pertanyaan penggunaan** — jelaskan halaman dan langkah yang sudah dicoba.
+   - **Bug**: sertakan langkah reproduksi, browser/perangkat, versi aplikasi (halaman Pengaturan), dan screenshot bila ada.
+   - **Fitur/ide**: jelaskan masalah yang ingin diselesaikan, bukan hanya solusinya.
+   - **Pertanyaan penggunaan**: jelaskan halaman dan langkah yang sudah dicoba.
 3. Untuk pertanyaan pengembangan, sertakan output `npm run lint`, `npm run typecheck`, atau log error lengkap.
 
 ## Masalah Umum
@@ -38,4 +38,4 @@ Panduan lengkap ada di [CONTRIBUTING.md](./CONTRIBUTING.md). Semua interaksi men
 
 ## Lisensi
 
-Proyek ini berlisensi **All Rights Reserved** — lihat [LICENSE](./LICENSE).
+Proyek ini berlisensi **All Rights Reserved**. Lihat [LICENSE](./LICENSE).

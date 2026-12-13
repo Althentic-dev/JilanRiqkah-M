@@ -4,6 +4,14 @@ Semua perubahan penting pada proyek NusaAlam didokumentasikan di file ini.
 
 Format mengikuti [Keep a Changelog](https://keepachangelog.com/id/1.1.0/) dan proyek ini menggunakan [Semantic Versioning](https://semver.org/lang/id/).
 
+## [Unreleased]
+
+### Changed
+
+- Scrollbar bawaan browser diganti scrollbar custom bertema Aqua & Terra (WebKit dan Firefox).
+- Spinner input number bawaan browser diganti komponen `NumberStepper` custom dengan tombol minus/plus 44px.
+- Seluruh em-dash pada file proyek di luar `docs/` diganti tanda baca atau kata sambung yang setara.
+
 ## [1.0.0] - 2026-12-13
 
 Rilis stabil pertama aplikasi NusaAlam.

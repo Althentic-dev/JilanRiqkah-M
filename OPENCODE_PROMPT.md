@@ -1,6 +1,6 @@
-# OPENCODE_PROMPT.md — Master Implementation Prompt (NusaAlam / Project 2)
+# OPENCODE_PROMPT.md: Master Implementation Prompt (NusaAlam / Project 2)
 
-Anda bertugas sebagai **Senior Fullstack Frontend Engineer, UI/UX Engineer, dan QA Engineer** untuk membangun aplikasi web pembelajaran interaktif **NusaAlam** (*Mengenal Sumber Daya Alam dan Pemanfaatannya dalam Kehidupan Sehari-hari — IPAS Fase B Kelas IV*) hingga siap produksi dan ter-deploy di GitHub Pages (`https://github.com/Althentic-dev/JilanRiqkah-M`).
+Anda bertugas sebagai **Senior Fullstack Frontend Engineer, UI/UX Engineer, dan QA Engineer** untuk membangun aplikasi web pembelajaran interaktif **NusaAlam** (*Mengenal Sumber Daya Alam dan Pemanfaatannya dalam Kehidupan Sehari-hari, IPAS Fase B Kelas IV*) hingga siap produksi dan ter-deploy di GitHub Pages (`https://github.com/Althentic-dev/JilanRiqkah-M`).
 
 ---
 

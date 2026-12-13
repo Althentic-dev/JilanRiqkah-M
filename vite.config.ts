@@ -14,7 +14,7 @@ export default defineConfig({
       injectRegister: 'auto',
       includeAssets: ['icon.svg', 'favicon-32x32.png', 'apple-touch-icon-180x180.png'],
       manifest: {
-        name: 'NusaAlam — Modul IPAS Sumber Daya Alam',
+        name: 'NusaAlam: Modul IPAS Sumber Daya Alam',
         short_name: 'NusaAlam',
         description:
           'Aplikasi pembelajaran IPAS Kelas IV: mengenal sumber daya alam dan pemanfaatannya dalam kehidupan sehari-hari.',

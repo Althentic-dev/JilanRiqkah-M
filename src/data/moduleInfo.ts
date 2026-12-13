@@ -128,42 +128,42 @@ export const meetings: Meeting[] = [
         ],
       },
       {
-        stage: 'Inti — Stimulasi',
+        stage: 'Inti: Stimulasi',
         duration: '5 Menit',
         activities: [
           'Peserta didik mengamati poster dan media gambar ragam SDA (pohon, sapi, air, emas, bensin, batu bara).',
         ],
       },
       {
-        stage: 'Inti — Problem Statement',
+        stage: 'Inti: Problem Statement',
         duration: '3 Menit',
         activities: [
           'Guru mengajukan pertanyaan: "Mengapa ada barang dari alam yang bisa diperbarui cepat dan ada yang butuh waktu jutaan tahun?"',
         ],
       },
       {
-        stage: 'Inti — Data Collection',
+        stage: 'Inti: Data Collection',
         duration: '17 Menit',
         activities: [
           'Setiap kelompok menerima kartu gambar SDA dan berdiskusi mengelompokkannya (Hayati vs Non-Hayati, Dapat vs Tidak Dapat Diperbarui).',
         ],
       },
       {
-        stage: 'Inti — Data Processing',
+        stage: 'Inti: Data Processing',
         duration: '12 Menit',
         activities: [
           'Kelompok mengisikan tabel pengelompokan jenis dan sifat SDA pada LKPD 1 (Kegiatan A, B, dan C).',
         ],
       },
       {
-        stage: 'Inti — Verification',
+        stage: 'Inti: Verification',
         duration: '10 Menit',
         activities: [
           'Perwakilan kelompok mempresentasikan hasil diskusi di depan kelas, kelompok lain menanggapi dan guru mengonfirmasi.',
         ],
       },
       {
-        stage: 'Inti — Generalization',
+        stage: 'Inti: Generalization',
         duration: '3 Menit',
         activities: [
           'Guru bersama peserta didik menyimpulkan pengertian serta sifat ketersediaan SDA di bumi.',
@@ -196,42 +196,42 @@ export const meetings: Meeting[] = [
         ],
       },
       {
-        stage: 'Inti — Stimulasi',
+        stage: 'Inti: Stimulasi',
         duration: '4 Menit',
         activities: [
           'Guru memperlihatkan gambar perbandingan lingkungan hutan asri dan lingkungan hutan gundul/tercemar.',
         ],
       },
       {
-        stage: 'Inti — Problem Statement',
+        stage: 'Inti: Problem Statement',
         duration: '2 Menit',
         activities: [
           'Guru bertanya: "Bagaimana cara memanfaatkan hasil alam untuk kebutuhan sehari-hari tanpa merusak lingkungan?"',
         ],
       },
       {
-        stage: 'Inti — Data Collection',
+        stage: 'Inti: Data Collection',
         duration: '6 Menit',
         activities: [
           'Peserta didik membaca teks Bahan Ajar tentang pemanfaatan dan upaya pelestarian SDA (Lampiran A).',
         ],
       },
       {
-        stage: 'Inti — Data Processing',
+        stage: 'Inti: Data Processing',
         duration: '10 Menit',
         activities: [
           'Kelompok berdiskusi menganalisis studi kasus kerusakan alam dan mengisi tabel pemanfaatan pada LKPD 2.',
         ],
       },
       {
-        stage: 'Inti — Verification',
+        stage: 'Inti: Verification',
         duration: '12 Menit',
         activities: [
           'Masing-masing kelompok memamerkan hasil diskusi dalam kegiatan Gallery Walk dan saling memberikan masukan.',
         ],
       },
       {
-        stage: 'Inti — Generalization',
+        stage: 'Inti: Generalization',
         duration: '3 Menit',
         activities: [
           'Menyimpulkan pentingnya tindakan hemat energi, reboisasi, serta penerapan prinsip 3R dalam menjaga alam.',
