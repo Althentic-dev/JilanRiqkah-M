@@ -9,14 +9,15 @@ async function open(page: Page, hash: string) {
 
 test.describe('Alur belajar siswa', () => {
   test('materi dan flashcards tersimpan', async ({ page }) => {
-    await page.goto('/JilanRiqkah-M/')
+    await page.goto('/JilanRiqkah-M/#/belajar')
     await expect(page.getByRole('heading', { level: 1 })).toContainText('Halo')
-    await expect(page.getByText('Bahan Ajar', { exact: true }).first()).toBeVisible()
+    await expect(page.getByText('Progres keseluruhan')).toBeVisible()
+
+    await open(page, '/materi/pengantar')
+    await page.getByRole('button', { name: 'Tandai halaman selesai' }).click()
+    await expect(page.getByText('Halaman ditandai selesai').first()).toBeVisible()
 
     await open(page, '/materi')
-    await page.getByRole('button', { name: 'Tandai sudah dipelajari' }).first().click()
-    await expect(page.getByText('Materi ditandai selesai').first()).toBeVisible()
-
     await page.getByRole('button', { name: 'Balik kartu Pohon Kayu Jati' }).click()
     await expect(page.getByText('SDA Hayati (Biotik)').first()).toBeVisible()
     await page.getByRole('button', { name: 'Tandai paham' }).click()
@@ -24,7 +25,7 @@ test.describe('Alur belajar siswa', () => {
   })
 
   test('mode guru dapat dibuka dan ditutup dengan Escape', async ({ page }) => {
-    await page.goto('/JilanRiqkah-M/')
+    await page.goto('/JilanRiqkah-M/#/belajar')
     await page.getByTestId('mode-switch').click()
     await expect(page.getByText('Aktifkan Mode Guru?')).toBeVisible()
 

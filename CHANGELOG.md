@@ -6,6 +6,14 @@ Format mengikuti [Keep a Changelog](https://keepachangelog.com/id/1.1.0/) dan pr
 
 ## [Unreleased]
 
+### Added
+
+- Landing page terpisah di `/` dengan hero, sorotan fitur, tujuan pembelajaran, pemahaman bermakna, pertanyaan pemantik, dan tombol instal PWA.
+- Halaman `/belajar` berisi journey map per bagian dengan status dan persentase progres.
+- Materi dipecah menjadi halaman pengantar, klasifikasi, pemanfaatan, dan pelestarian, plus halaman Modul Ajar (`/modul`) dan hub materi dengan flashcards.
+- Komponen UI baru: Breadcrumb, DropdownMenu, StepIndicator, SaveStatus, serta LessonFooter untuk menandai halaman selesai.
+- Hook `useInstallPrompt`, `useAutofocusHeading`, dan `useJourney`; rute dimuat secara lazy dengan pemulihan posisi scroll.
+
 ### Removed
 
 - Seluruh fitur LKPD (LKPD 1, LKPD 2, LKPD 3 Pengayaan) beserta rute, form, data, tabel IndexedDB, repository, kunci guru, dan test terkait. Database naik ke versi 2: data LKPD dihapus saat migrasi dan field LKPD pada backup lama diabaikan dengan aman.

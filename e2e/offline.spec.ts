@@ -30,6 +30,8 @@ test('aplikasi tetap dapat dibuka dan bernavigasi saat offline', async ({ page, 
   await context.setOffline(true)
   await page.reload()
   await expect(page.getByRole('heading', { level: 1 })).toBeVisible()
+
+  await page.goto('/JilanRiqkah-M/#/belajar')
   await expect(page.getByText('Mode Offline').first()).toBeVisible()
 
   await page.goto('/JilanRiqkah-M/#/glosarium')

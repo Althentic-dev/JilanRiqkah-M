@@ -7,8 +7,11 @@ const viewports = [
 ]
 
 const routes = [
-  { path: '/', label: 'Beranda' },
+  { path: '/', label: 'Landing' },
+  { path: '/belajar', label: 'Dashboard' },
   { path: '/materi', label: 'Materi' },
+  { path: '/materi/pengantar', label: 'Materi Pengantar' },
+  { path: '/modul', label: 'Modul Ajar' },
   { path: '/evaluasi', label: 'Evaluasi' },
   { path: '/refleksi', label: 'Refleksi' },
   { path: '/glosarium', label: 'Glosarium' },

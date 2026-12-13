@@ -29,12 +29,13 @@ interface NavItem {
 }
 
 const mainNav: NavItem[] = [
-  { to: '/', label: 'Beranda', icon: Home, end: true },
+  { to: '/belajar', label: 'Belajar', icon: Home },
   { to: '/materi', label: 'Materi', icon: BookOpen },
   { to: '/evaluasi', label: 'Evaluasi', icon: Award },
 ]
 
 const secondaryNav: NavItem[] = [
+  { to: '/modul', label: 'Modul Ajar', icon: BookMarked },
   { to: '/refleksi', label: 'Refleksi', icon: NotebookPen },
   { to: '/glosarium', label: 'Glosarium', icon: BookMarked },
   { to: '/guru', label: 'Mode Guru', icon: GraduationCap },

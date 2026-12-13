@@ -1,27 +1,81 @@
-import { Route, Routes } from 'react-router-dom'
-import { EvaluationPage } from '@/features/evaluation/EvaluationPage'
-import { GlossaryPage } from '@/features/glossary/GlossaryPage'
-import { HomePage } from '@/features/home/HomePage'
-import { LearnPage } from '@/features/learn/LearnPage'
-import { NotFoundPage } from '@/features/NotFoundPage'
-import { ReflectionPage } from '@/features/reflection/ReflectionPage'
-import { SettingsPage } from '@/features/settings/SettingsPage'
-import { TeacherPage } from '@/features/teacher/TeacherPage'
+import { lazy, Suspense, useEffect } from 'react'
+import { Route, Routes, useLocation } from 'react-router-dom'
+import { LoadingState } from '@/components/common/LoadingState'
 import { MainLayout } from './layouts/MainLayout'
+
+const LandingPage = lazy(() =>
+  import('@/features/home/LandingPage').then((module) => ({ default: module.LandingPage })),
+)
+const HomePage = lazy(() =>
+  import('@/features/home/HomePage').then((module) => ({ default: module.HomePage })),
+)
+const MaterialsHubPage = lazy(() =>
+  import('@/features/learn/MaterialsHubPage').then((module) => ({ default: module.MaterialsHubPage })),
+)
+const MaterialDetailPage = lazy(() =>
+  import('@/features/learn/MaterialDetailPage').then((module) => ({ default: module.MaterialDetailPage })),
+)
+const ModuleOverviewPage = lazy(() =>
+  import('@/features/module/ModuleOverviewPage').then((module) => ({
+    default: module.ModuleOverviewPage,
+  })),
+)
+const EvaluationPage = lazy(() =>
+  import('@/features/evaluation/EvaluationPage').then((module) => ({ default: module.EvaluationPage })),
+)
+const ReflectionPage = lazy(() =>
+  import('@/features/reflection/ReflectionPage').then((module) => ({ default: module.ReflectionPage })),
+)
+const GlossaryPage = lazy(() =>
+  import('@/features/glossary/GlossaryPage').then((module) => ({ default: module.GlossaryPage })),
+)
+const TeacherPage = lazy(() =>
+  import('@/features/teacher/TeacherPage').then((module) => ({ default: module.TeacherPage })),
+)
+const SettingsPage = lazy(() =>
+  import('@/features/settings/SettingsPage').then((module) => ({ default: module.SettingsPage })),
+)
+const NotFoundPage = lazy(() =>
+  import('@/features/NotFoundPage').then((module) => ({ default: module.NotFoundPage })),
+)
+
+function ScrollToTop() {
+  const { pathname } = useLocation()
+  useEffect(() => {
+    window.scrollTo({ top: 0, behavior: 'auto' })
+  }, [pathname])
+  return null
+}
+
+function RouteFallback() {
+  return (
+    <div className="flex min-h-[50dvh] items-center justify-center">
+      <LoadingState label="Memuat halaman…" />
+    </div>
+  )
+}
 
 export function AppRoutes() {
   return (
-    <Routes>
-      <Route element={<MainLayout />}>
-        <Route index element={<HomePage />} />
-        <Route path="materi" element={<LearnPage />} />
-        <Route path="evaluasi" element={<EvaluationPage />} />
-        <Route path="refleksi" element={<ReflectionPage />} />
-        <Route path="glosarium" element={<GlossaryPage />} />
-        <Route path="guru" element={<TeacherPage />} />
-        <Route path="pengaturan" element={<SettingsPage />} />
-        <Route path="*" element={<NotFoundPage />} />
-      </Route>
-    </Routes>
+    <>
+      <ScrollToTop />
+      <Suspense fallback={<RouteFallback />}>
+        <Routes>
+          <Route path="/" element={<LandingPage />} />
+          <Route element={<MainLayout />}>
+            <Route path="belajar" element={<HomePage />} />
+            <Route path="materi" element={<MaterialsHubPage />} />
+            <Route path="materi/:slug" element={<MaterialDetailPage />} />
+            <Route path="modul" element={<ModuleOverviewPage />} />
+            <Route path="evaluasi" element={<EvaluationPage />} />
+            <Route path="refleksi" element={<ReflectionPage />} />
+            <Route path="glosarium" element={<GlossaryPage />} />
+            <Route path="guru" element={<TeacherPage />} />
+            <Route path="pengaturan" element={<SettingsPage />} />
+            <Route path="*" element={<NotFoundPage />} />
+          </Route>
+        </Routes>
+      </Suspense>
+    </>
   )
 }
