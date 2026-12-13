@@ -23,8 +23,8 @@ const ToastContext = createContext<ToastContextValue | null>(null)
 
 const variantStyles: Record<ToastVariant, string> = {
   default: 'border-line bg-surface text-ink',
-  success: 'border-success/30 bg-success-soft text-ink',
-  error: 'border-danger/30 bg-danger-soft text-ink',
+  success: 'border-[rgba(5,150,105,0.3)] bg-success-soft text-ink',
+  error: 'border-[rgba(220,38,38,0.3)] bg-danger-soft text-ink',
   info: 'border-primary-100 bg-primary-50 text-ink',
 }
 

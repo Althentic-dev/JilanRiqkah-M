@@ -32,7 +32,7 @@ export function OfflineNotice({ className }: { className?: string }) {
   return (
     <div
       className={cn(
-        'flex items-start gap-2 rounded-md border border-warning/30 bg-warning-soft px-3 py-2 text-xs leading-relaxed text-ink',
+        'flex items-start gap-2 rounded-md border border-[rgba(217,119,6,0.3)] bg-warning-soft px-3 py-2 text-xs leading-relaxed text-ink',
         className,
       )}
       role="status"
