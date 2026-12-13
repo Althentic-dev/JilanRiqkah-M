@@ -1,6 +1,6 @@
 export const APP_ID = 'nusaalam-jilanriqkah-m'
 export const APP_NAME = 'NusaAlam'
-export const APP_VERSION = '1.0.1'
+export const APP_VERSION = '2.0.0'
 export const DB_NAME = 'NusaAlamDB'
 export const SCHEMA_VERSION = 3
 

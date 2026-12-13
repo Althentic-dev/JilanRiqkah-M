@@ -6,6 +6,10 @@ Format mengikuti [Keep a Changelog](https://keepachangelog.com/id/1.1.0/) dan pr
 
 ## [Unreleased]
 
+## [2.0.0] - 2026-12-14
+
+Rilis besar: struktur aplikasi mengikuti acuan HilwaM, fitur LKPD dihentikan, dan Media Digital ditambahkan.
+
 ### Added
 
 - Pengaturan penyimpanan: estimasi pemakaian/kuota, permintaan penyimpanan permanen (`navigator.storage.persist`), dan tombol instal PWA.
@@ -24,6 +28,11 @@ Format mengikuti [Keep a Changelog](https://keepachangelog.com/id/1.1.0/) dan pr
 - Materi dipecah menjadi halaman pengantar, klasifikasi, pemanfaatan, dan pelestarian, plus halaman Modul Ajar (`/modul`) dan hub materi dengan flashcards.
 - Komponen UI baru: Breadcrumb, DropdownMenu, StepIndicator, SaveStatus, serta LessonFooter untuk menandai halaman selesai.
 - Hook `useInstallPrompt`, `useAutofocusHeading`, dan `useJourney`; rute dimuat secara lazy dengan pemulihan posisi scroll.
+
+### Changed
+
+- Versi aplikasi dan `package.json` dinaikkan ke `2.0.0`.
+- Progres Beranda dihitung dari journey item: materi, flashcards, aktivitas, media digital, evaluasi, dan refleksi.
 
 ### Removed
 

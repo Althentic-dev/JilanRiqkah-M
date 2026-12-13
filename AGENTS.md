@@ -30,7 +30,7 @@ Panduan ringkas untuk sesi OpenCode di repo NusaAlam (aplikasi pembelajaran IPAS
 ## Testing
 - Setup Vitest: jsdom + `tests/setup.ts` (polyfill Radix: matchMedia, ResizeObserver, scrollIntoView, pointer capture) + `fake-indexeddb/auto`.
 - Reset state antar test dengan `resetTestDatabase()` dari `tests/helpers/db.ts`; bungkus komponen yang memakai toast dengan `ToastProvider`.
-- E2E berjalan terhadap build produksi via `vite preview` di port 4173 dengan baseURL `/JilanRiqkah-M/`. Navigasi: `page.goto('/JilanRiqkah-M/#/lkpd')`.
+- E2E berjalan terhadap build produksi via `vite preview` di port 4173 dengan baseURL `/JilanRiqkah-M/`. Navigasi: `page.goto('/JilanRiqkah-M/#/media/kuis')`.
 - `test:e2e` me-reuse server yang sudah berjalan di port 4173; hentikan preview lama jika ingin menguji build terbaru.
 - Di Playwright, radio/checkbox native bersifat `sr-only`: klik label/teks yang terlihat, bukan `getByRole('radio')`.
 - Teks toast muncul dua kali (judul terlihat + region aria-live): gunakan `.first()` agar tidak kena strict mode violation.
