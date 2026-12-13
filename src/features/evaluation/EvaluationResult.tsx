@@ -5,7 +5,8 @@ import { LoadingState, ErrorState } from '@/components/common/LoadingState'
 import { Badge } from '@/components/ui/Badge'
 import { Button } from '@/components/ui/Button'
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/Card'
-import { Field, Input } from '@/components/ui/FormField'
+import { Field } from '@/components/ui/FormField'
+import { NumberStepper } from '@/components/ui/NumberStepper'
 import { ProgressRing } from '@/components/ui/ProgressBar'
 import { useToast } from '@/components/ui/Toast'
 import { essayQuestions, mcqQuestions } from '@/data/evaluationQuestions'
@@ -110,25 +111,25 @@ export function EvaluationResult({ attemptId, onBack }: EvaluationResultProps) {
           <CardContent className="space-y-3">
             <div className="grid gap-3 sm:grid-cols-2">
               <Field label="Skor Uraian 1 (0–10)" htmlFor="grade-q1">
-                <Input
+                <NumberStepper
                   id="grade-q1"
-                  type="number"
+                  label="skor uraian 1"
+                  value={scores.q1}
+                  onChange={(next) => setScoreOverride({ ...scores, q1: next })}
                   min={0}
                   max={10}
                   step={0.5}
-                  value={scores.q1}
-                  onChange={(event) => setScoreOverride({ ...scores, q1: event.target.value })}
                 />
               </Field>
               <Field label="Skor Uraian 2 (0–10)" htmlFor="grade-q2">
-                <Input
+                <NumberStepper
                   id="grade-q2"
-                  type="number"
+                  label="skor uraian 2"
+                  value={scores.q2}
+                  onChange={(next) => setScoreOverride({ ...scores, q2: next })}
                   min={0}
                   max={10}
                   step={0.5}
-                  value={scores.q2}
-                  onChange={(event) => setScoreOverride({ ...scores, q2: event.target.value })}
                 />
               </Field>
             </div>
