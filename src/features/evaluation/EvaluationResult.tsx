@@ -1,7 +1,7 @@
 import { useLiveQuery } from 'dexie-react-hooks'
 import { ArrowLeft, CircleCheck, CircleX, GraduationCap, Save } from 'lucide-react'
 import { useState } from 'react'
-import { LoadingState } from '@/components/common/LoadingState'
+import { LoadingState, ErrorState } from '@/components/common/LoadingState'
 import { Badge } from '@/components/ui/Badge'
 import { Button } from '@/components/ui/Button'
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/Card'
@@ -33,15 +33,16 @@ export function EvaluationResult({ attemptId, onBack }: EvaluationResultProps) {
   if (attempt === undefined) return <LoadingState label="Memuat hasil evaluasi…" />
   if (!attempt) {
     return (
-      <Card>
-        <CardContent className="flex flex-col items-start gap-2">
-          <p className="text-sm text-ink-secondary">Riwayat percobaan ini tidak ditemukan.</p>
-          <Button variant="outline" onClick={onBack}>
+      <ErrorState
+        title="Riwayat percobaan tidak ditemukan"
+        description="Data percobaan ini mungkin sudah dihapus atau direset. Kembali ke daftar riwayat untuk melihat percobaan lain."
+        action={
+          <Button variant="outline" className="mt-2" onClick={onBack}>
             <ArrowLeft className="h-4 w-4" aria-hidden="true" />
             Kembali
           </Button>
-        </CardContent>
-      </Card>
+        }
+      />
     )
   }
 
