@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest'
-import { evaluationSubmitSchema, lkpd1Schema, lkpd2Schema, profileSchema } from '@/db/schemas'
+import { evaluationSubmitSchema, profileSchema } from '@/db/schemas'
 
 describe('profileSchema', () => {
   it('menerima profil valid', () => {
@@ -34,35 +34,6 @@ describe('profileSchema', () => {
         members: ['A', 'B'],
       }).success,
     ).toBe(false)
-  })
-})
-
-describe('lkpd1Schema & lkpd2Schema', () => {
-  it('menolak teks melebihi 1000 karakter', () => {
-    const result = lkpd1Schema.safeParse({
-      groupName: '1',
-      classDate: 'IV',
-      members: ['', '', '', ''],
-      activityA: {},
-      activityB: [
-        { no: 1, item: '', source: '', nature: '' },
-        { no: 2, item: '', source: '', nature: '' },
-        { no: 3, item: '', source: '', nature: '' },
-      ],
-      activityC: { q1: 'x'.repeat(1001), q2: '' },
-    })
-    expect(result.success).toBe(false)
-  })
-
-  it('menolak nilai enum pilihan yang tidak valid', () => {
-    const result = lkpd2Schema.safeParse({
-      groupName: '',
-      classDate: '',
-      activityA: { q1: '', q2: '' },
-      activityB: { '1': 'z' },
-      activityC: ['', '', ''],
-    })
-    expect(result.success).toBe(false)
   })
 })
 

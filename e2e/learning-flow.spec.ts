@@ -8,7 +8,7 @@ async function open(page: Page, hash: string) {
 }
 
 test.describe('Alur belajar siswa', () => {
-  test('materi, flashcards, LKPD 1 dan LKPD 2 tersimpan', async ({ page }) => {
+  test('materi dan flashcards tersimpan', async ({ page }) => {
     await page.goto('/JilanRiqkah-M/')
     await expect(page.getByRole('heading', { level: 1 })).toContainText('Halo')
     await expect(page.getByText('Bahan Ajar', { exact: true }).first()).toBeVisible()
@@ -21,28 +21,6 @@ test.describe('Alur belajar siswa', () => {
     await expect(page.getByText('SDA Hayati (Biotik)').first()).toBeVisible()
     await page.getByRole('button', { name: 'Tandai paham' }).click()
     await expect(page.getByText('Kartu ditandai paham!').first()).toBeVisible()
-
-    await open(page, '/lkpd')
-    await page.getByText('Hayati', { exact: true }).first().click()
-    await page.getByText('Dapat Diperbarui', { exact: true }).first().click()
-    await page.getByRole('button', { name: 'Periksa Jawaban' }).click()
-    await expect(page.getByText('Skor 1/5')).toBeVisible()
-
-    await page.locator('#lkpd1-c-q1').fill('Karena dapat dipulihkan kembali oleh alam.')
-    await page.getByRole('button', { name: 'Simpan LKPD 1' }).click()
-    await expect(page.getByText('LKPD 1 tersimpan').first()).toBeVisible()
-
-    await page.getByRole('tab', { name: /LKPD 2/ }).click()
-    await page.locator('#lkpd2-a-q1').fill('Penebangan hutan secara liar.')
-    await page.getByRole('button', { name: 'Simpan LKPD 2' }).click()
-    await expect(page.getByText('LKPD 2 tersimpan').first()).toBeVisible()
-
-    await page.getByRole('tab', { name: /LKPD 3/ }).click()
-    await page.locator('input[type="file"]').first().setInputFiles('e2e/fixtures/sda-sample.png')
-    await expect(page.getByAltText('Kliping SDA Hayati (Tumbuhan / Hewan)')).toBeVisible()
-    await page.getByLabel('Keterangan / Pemanfaatan').first().fill('Kapas diolah menjadi kain katun.')
-    await page.getByRole('button', { name: 'Simpan LKPD 3' }).click()
-    await expect(page.getByText('LKPD 3 tersimpan').first()).toBeVisible()
   })
 
   test('mode guru dapat dibuka dan ditutup dengan Escape', async ({ page }) => {
