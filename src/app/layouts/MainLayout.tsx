@@ -80,6 +80,12 @@ export function MainLayout() {
 
   return (
     <div className="min-h-dvh bg-canvas">
+      <a
+        href="#main-content"
+        className="sr-only focus:not-sr-only focus:absolute focus:left-2 focus:top-2 focus:z-[110] focus:rounded-md focus:bg-primary-600 focus:px-4 focus:py-3 focus:text-sm focus:font-semibold focus:text-white"
+      >
+        Lewati ke konten utama
+      </a>
       <aside className="fixed inset-y-0 left-0 z-40 hidden w-60 flex-col border-r border-line bg-surface px-3 py-4 md:flex">
         <div className="px-2">
           <Brand />
@@ -135,7 +141,7 @@ export function MainLayout() {
 
         <TeacherBanner />
 
-        <main className="mx-auto max-w-content px-4 pb-28 pt-5 sm:px-6 md:pb-10">
+        <main id="main-content" className="mx-auto max-w-content px-4 pb-28 pt-5 sm:px-6 md:pb-10">
           {!online ? <OfflineNotice className="mb-4" /> : null}
           <Outlet />
         </main>

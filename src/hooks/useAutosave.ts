@@ -20,18 +20,9 @@ export function useAutosave<T>(
     onSaveRef.current = onSave
   }, [onSave])
   const baseline = useRef(JSON.stringify(value))
-  const wasEnabled = useRef(enabled)
 
   useEffect(() => {
-    if (!enabled) {
-      wasEnabled.current = false
-      return
-    }
-    if (!wasEnabled.current) {
-      wasEnabled.current = true
-      baseline.current = JSON.stringify(value)
-      return
-    }
+    if (!enabled) return
     const serialized = JSON.stringify(value)
     if (serialized === baseline.current) return
 
