@@ -50,6 +50,9 @@ const CertificatePage = lazy(() =>
 const EvaluationPage = lazy(() =>
   import('@/features/evaluation/EvaluationPage').then((module) => ({ default: module.EvaluationPage })),
 )
+const ResultsPage = lazy(() =>
+  import('@/features/evaluation/ResultsPage').then((module) => ({ default: module.ResultsPage })),
+)
 const ReflectionPage = lazy(() =>
   import('@/features/reflection/ReflectionPage').then((module) => ({ default: module.ReflectionPage })),
 )
@@ -103,6 +106,7 @@ export function AppRoutes() {
             <Route path="media/bintang" element={<StarCollectionPage />} />
             <Route path="media/sertifikat" element={<CertificatePage />} />
             <Route path="evaluasi" element={<EvaluationPage />} />
+            <Route path="hasil" element={<ResultsPage />} />
             <Route path="refleksi" element={<ReflectionPage />} />
             <Route path="glosarium" element={<GlossaryPage />} />
             <Route path="guru" element={<TeacherPage />} />

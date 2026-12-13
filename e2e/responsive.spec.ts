@@ -18,6 +18,7 @@ const routes = [
   { path: '/media/bintang', label: 'Koleksi Bintang' },
   { path: '/media/sertifikat', label: 'Sertifikat' },
   { path: '/evaluasi', label: 'Evaluasi' },
+  { path: '/hasil', label: 'Hasil' },
   { path: '/refleksi', label: 'Refleksi' },
   { path: '/glosarium', label: 'Glosarium' },
   { path: '/guru', label: 'Mode Guru' },

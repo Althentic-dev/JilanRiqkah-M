@@ -52,22 +52,24 @@ test.describe('Alur belajar siswa', () => {
 
   test('evaluasi sumatif, refleksi, dan ekspor backup JSON', async ({ page }) => {
     await open(page, '/evaluasi')
+    await page.getByRole('button', { name: 'Mulai mengerjakan' }).click()
+
     const answers = ['A', 'B', 'C', 'C', 'A', 'B', 'B', 'B', 'B', 'B']
     for (let index = 0; index < answers.length; index += 1) {
-      const card = page.locator(`#mcq-${index + 1}`)
       const optionIndex = ['A', 'B', 'C', 'D'].indexOf(answers[index])
-      await card.locator('label').nth(optionIndex).click()
+      await page.getByRole('radiogroup').getByRole('radio').nth(optionIndex).click()
+      await page.getByRole('button', { name: index === answers.length - 1 ? 'Ke uraian' : 'Berikutnya' }).click()
     }
+
     const essays = page.getByLabel('Jawabanmu')
     await essays.nth(0).fill('SDA hayati dari makhluk hidup, non-hayati dari benda mati.')
     await essays.nth(1).fill('Mematikan keran air, mematikan lampu, mendaur ulang sampah.')
 
-    await page.getByRole('button', { name: 'Kirim Jawaban' }).click()
+    await page.getByRole('button', { name: 'Periksa jawaban' }).click()
+    await page.getByRole('button', { name: 'Kirim evaluasi' }).click()
     await page.getByRole('button', { name: 'Ya, kirim' }).click()
     await expect(page.getByText('Hasil Evaluasi Sumatif')).toBeVisible()
     await expect(page.getByText('PG: 80/80')).toBeVisible()
-    await page.getByRole('button', { name: 'Kembali' }).click()
-    await page.getByRole('tab', { name: /Riwayat/ }).click()
     await expect(page.getByText(/Nilai 80\/100/)).toBeVisible()
 
     await open(page, '/refleksi')

@@ -8,6 +8,10 @@ Format mengikuti [Keep a Changelog](https://keepachangelog.com/id/1.1.0/) dan pr
 
 ### Added
 
+- Alur Evaluasi bertahap: pilihan ganda per soal, uraian, halaman periksa, konfirmasi kirim, dan indikator langkah.
+- Autosave attempt evaluasi (status `in_progress`, `submitted`, `graded`) sehingga pengerjaan dapat dilanjutkan setelah halaman ditutup.
+- Halaman **Hasil** (`/hasil`) berisi nilai, pembahasan, umpan balik guru, dan riwayat percobaan.
+- Tab **Penilaian** di Mode Guru untuk meninjau attempt, menilai uraian dengan kriteria, dan memberi umpan balik.
 - Media Digital: hub tantangan, Roda Putar, Detektif SDA, Cocokkan Pasangan, dan Kuis Tantangan dengan sistem bintang, poin, koleksi bintang, lencana pencapaian, sertifikat cetak, serta sound toggle.
 - Tabel `gameProgress` (Dexie v3) dan hook progres/result/sound untuk menyimpan bintang terbaik per tantangan.
 - Halaman Aktivitas Discovery Learning Pertemuan 1 dan 2 dengan kartu langkah, klasifikasi SDA interaktif, rantai alur pemanfaatan, checklist gallery walk, dan kesimpulan tersembunyi.
