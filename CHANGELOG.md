@@ -8,6 +8,9 @@ Format mengikuti [Keep a Changelog](https://keepachangelog.com/id/1.1.0/) dan pr
 
 ### Added
 
+- Pengaturan penyimpanan: estimasi pemakaian/kuota, permintaan penyimpanan permanen (`navigator.storage.persist`), dan tombol instal PWA.
+- Impor backup dengan pilihan **gabung (merge)** atau **ganti total (replace)**, validasi per record dengan Zod, batas ukuran 5 MB, dan pesan kesalahan detail.
+- Workflow **CI** untuk pull request yang menjalankan lint, typecheck, test, build, dan E2E Playwright.
 - Alur Evaluasi bertahap: pilihan ganda per soal, uraian, halaman periksa, konfirmasi kirim, dan indikator langkah.
 - Autosave attempt evaluasi (status `in_progress`, `submitted`, `graded`) sehingga pengerjaan dapat dilanjutkan setelah halaman ditutup.
 - Halaman **Hasil** (`/hasil`) berisi nilai, pembahasan, umpan balik guru, dan riwayat percobaan.

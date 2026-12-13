@@ -5,7 +5,20 @@ import { Badge } from '@/components/ui/Badge'
 import { Button } from '@/components/ui/Button'
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/Card'
 import { useToast } from '@/components/ui/Toast'
-import { exportBackupFile, importBackup } from '@/db/backupService'
+import { exportBackupFile, importBackup, parseBackupText, type ImportMode } from '@/db/backupService'
+
+const importModes: Array<{ value: ImportMode; title: string; description: string }> = [
+  {
+    value: 'merge',
+    title: 'Gabung (merge)',
+    description: 'Tambahkan data baru; data yang lebih baru dipertahankan.',
+  },
+  {
+    value: 'replace',
+    title: 'Ganti total (replace)',
+    description: 'Hapus semua data saat ini lalu pulihkan isi file.',
+  },
+]
 
 export function BackupPanel() {
   const { toast } = useToast()
@@ -14,6 +27,8 @@ export function BackupPanel() {
   const [importing, setImporting] = useState(false)
   const [pendingBackup, setPendingBackup] = useState<string | null>(null)
   const [fileName, setFileName] = useState('')
+  const [importMode, setImportMode] = useState<ImportMode>('merge')
+  const [confirmOpen, setConfirmOpen] = useState(false)
 
   const handleExport = async () => {
     setExporting(true)
@@ -31,10 +46,17 @@ export function BackupPanel() {
     if (!file) return
     try {
       const text = await file.text()
+      parseBackupText(text)
       setFileName(file.name)
       setPendingBackup(text)
-    } catch {
-      toast({ title: 'File tidak dapat dibaca', variant: 'error' })
+    } catch (error) {
+      setPendingBackup(null)
+      setFileName('')
+      toast({
+        title: 'File backup tidak valid',
+        description: error instanceof Error ? error.message : 'Format file tidak sesuai.',
+        variant: 'error',
+      })
     }
   }
 
@@ -42,10 +64,10 @@ export function BackupPanel() {
     if (!pendingBackup) return
     setImporting(true)
     try {
-      const summary = await importBackup(pendingBackup)
+      const summary = await importBackup(pendingBackup, importMode)
       toast({
         title: 'Impor JSON berhasil',
-        description: `${summary.profiles} profil, ${summary.evaluationAttempts} nilai, ${summary.reflections} refleksi dipulihkan.`,
+        description: `${summary.added} ditambahkan, ${summary.updated} diperbarui, ${summary.skipped} dilewati (${summary.mode}).`,
         variant: 'success',
       })
       setPendingBackup(null)
@@ -68,7 +90,7 @@ export function BackupPanel() {
           <FileJson className="h-4 w-4 text-primary-600" aria-hidden="true" />
           Backup &amp; Restore JSON
         </CardTitle>
-        <Badge variant="primary">Manual · Lokal</Badge>
+        <Badge variant="primary">Manual · Lokal · Maks 5 MB</Badge>
       </CardHeader>
       <CardContent className="space-y-3">
         <p className="text-xs leading-relaxed text-ink-secondary">
@@ -99,27 +121,61 @@ export function BackupPanel() {
           </Button>
         </div>
 
-        {fileName ? (
-          <p className="rounded-md bg-subtle px-2.5 py-2 text-xs text-ink-secondary">
-            File dipilih: <strong className="text-ink">{fileName}</strong>
-          </p>
+        {pendingBackup ? (
+          <div className="rounded-md border border-accent-100 bg-accent-50 p-3">
+            <p className="text-xs font-bold text-ink">File siap diimpor: {fileName}</p>
+            <p className="mt-0.5 text-[11px] text-ink-secondary">
+              Pilih cara impor, lalu konfirmasi. File sudah lolos validasi struktur.
+            </p>
+            <div className="mt-2 grid gap-1.5 sm:grid-cols-2" role="group" aria-label="Cara impor">
+              {importModes.map((mode) => (
+                <button
+                  key={mode.value}
+                  type="button"
+                  aria-pressed={importMode === mode.value}
+                  onClick={() => setImportMode(mode.value)}
+                  className={`min-h-[44px] rounded-sm border-2 p-2.5 text-left transition ${
+                    importMode === mode.value
+                      ? 'border-primary-600 bg-surface'
+                      : 'border-line bg-surface/60 hover:border-line-strong'
+                  }`}
+                >
+                  <span className="text-xs font-bold text-primary-700">{mode.title}</span>
+                  <span className="mt-0.5 block text-[11px] leading-snug text-ink-secondary">
+                    {mode.description}
+                  </span>
+                </button>
+              ))}
+            </div>
+            <div className="mt-2 flex flex-wrap gap-2">
+              <Button size="sm" onClick={() => setConfirmOpen(true)}>
+                <Upload className="h-4 w-4" aria-hidden="true" />
+                Impor sekarang
+              </Button>
+              <Button size="sm" variant="ghost" onClick={() => setPendingBackup(null)}>
+                Batal
+              </Button>
+            </div>
+          </div>
         ) : null}
 
         <div className="rounded-md bg-warning-soft px-2.5 py-2 text-[11px] leading-relaxed text-ink">
-          Impor akan <strong>menggantikan</strong> seluruh data lokal yang ada saat ini. Ekspor dulu jika
-          ingin menyimpan data lama.
+          Mode <strong>ganti total</strong> akan menghapus data lokal yang ada. Ekspor dulu jika ingin
+          menyimpan data lama.
         </div>
       </CardContent>
 
       <ConfirmDialog
-        open={pendingBackup !== null}
-        onOpenChange={(open) => {
-          if (!open) setPendingBackup(null)
-        }}
-        title="Impor backup dan ganti data lokal?"
-        description={`File ${fileName || 'JSON'} akan memvalidasi strukturnya lalu menimpa seluruh data di perangkat ini. Tindakan ini tidak dapat dibatalkan.`}
-        confirmLabel={importing ? 'Mengimpor…' : 'Ya, impor'}
-        variant="danger"
+        open={confirmOpen}
+        onOpenChange={setConfirmOpen}
+        title={importMode === 'replace' ? 'Ganti seluruh data dengan file ini?' : 'Gabungkan data dari file ini?'}
+        description={
+          importMode === 'replace'
+            ? `File ${fileName || 'JSON'} akan menghapus semua data saat ini lalu memulihkan isi file. Tindakan ini tidak dapat dibatalkan.`
+            : `File ${fileName || 'JSON'} akan ditambahkan. Data lama yang lebih baru tidak akan ditimpa.`
+        }
+        confirmLabel={importing ? 'Mengimpor…' : importMode === 'replace' ? 'Ya, ganti total' : 'Ya, gabungkan'}
+        variant={importMode === 'replace' ? 'danger' : 'default'}
         onConfirm={() => void confirmImport()}
       />
     </Card>

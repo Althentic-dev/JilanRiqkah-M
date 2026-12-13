@@ -19,7 +19,8 @@ test('ekspor JSON, reset data, lalu impor kembali memulihkan progres', async ({ 
   await expect(page.getByText('Data lokal telah direset').first()).toBeVisible()
 
   await page.locator('input[type="file"]').setInputFiles(backupPath as string)
-  await page.getByRole('button', { name: 'Ya, impor' }).click()
+  await page.getByRole('button', { name: 'Impor sekarang' }).click()
+  await page.getByRole('button', { name: 'Ya, gabungkan' }).click()
   await expect(page.getByText('Impor JSON berhasil').first()).toBeVisible()
 
   await page.goto('/JilanRiqkah-M/#/materi')

@@ -34,7 +34,7 @@ Panduan ringkas untuk sesi OpenCode di repo NusaAlam (aplikasi pembelajaran IPAS
 - `test:e2e` me-reuse server yang sudah berjalan di port 4173; hentikan preview lama jika ingin menguji build terbaru.
 - Di Playwright, radio/checkbox native bersifat `sr-only`: klik label/teks yang terlihat, bukan `getByRole('radio')`.
 - Teks toast muncul dua kali (judul terlihat + region aria-live): gunakan `.first()` agar tidak kena strict mode violation.
-- CI (`.github/workflows/deploy.yml`) hanya menjalankan lint, typecheck, test, dan build. E2E dijalankan lokal sebelum PR.
+- CI (`.github/workflows/ci.yml`) menjalankan lint, typecheck, test, build, dan E2E pada pull request; `.github/workflows/deploy.yml` men-deploy dari `main`.
 
 ## Git & rilis
 - Subjek commit imperatif (conventional), 2-5 commit per PR, dan setiap commit diakhiri trailer `Co-authored-by: OpenCode <noreply@opencode.ai>`.

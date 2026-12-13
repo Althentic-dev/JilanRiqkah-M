@@ -30,20 +30,74 @@ export const essayScoresSchema = z.object({
   q2: z.coerce.number().min(0).max(10),
 })
 
+const isoString = z.string().min(1).max(60)
+
+export const profileRecordSchema = z.object({
+  id: z.number().int().optional(),
+  studentName: z.string().min(1).max(100),
+  absentNumber: z.string().max(20).default(''),
+  groupName: z.string().min(1).max(100),
+  className: z.string().min(1).max(20),
+  members: z.array(z.string().max(100)).length(4),
+  updatedAt: isoString,
+})
+
+export const learningProgressRecordSchema = z.object({
+  id: z.string().min(1).max(100),
+  completed: z.boolean(),
+  masteredCardIds: z.array(z.string().max(100)).default([]),
+  updatedAt: isoString,
+})
+
+export const reflectionRecordSchema = z.object({
+  id: z.enum(['student', 'teacher']),
+  answers: z.array(z.string().max(5000)).length(3),
+  updatedAt: isoString,
+})
+
+export const evaluationAttemptRecordSchema = z.object({
+  id: z.number().int().optional(),
+  studentName: z.string().min(1).max(100),
+  absentNumber: z.string().max(20).default(''),
+  dateLabel: z.string().max(80).default(''),
+  mcqAnswers: z.record(z.string(), z.enum(['A', 'B', 'C', 'D'])),
+  essayAnswers: z.record(z.string(), z.string().max(5000)),
+  mcqScore: z.number().min(0).max(80),
+  essayScores: essayScoresSchema,
+  totalScore: z.number().min(0).max(100),
+  status: z.enum(['in_progress', 'submitted', 'graded']).optional(),
+  isEssayGraded: z.boolean().optional(),
+  feedback: z.string().max(2000).optional(),
+  submittedAt: z.string().max(60).default(''),
+  updatedAt: isoString.optional(),
+  gradedAt: isoString.optional(),
+})
+
+export const gameProgressRecordSchema = z.object({
+  id: z.string().min(1).max(100),
+  profileId: z.number().int(),
+  gameKey: z.enum(['wheel', 'detective', 'matching', 'quiz']),
+  bestStars: z.number().int().min(0).max(3),
+  bestScore: z.number().min(0).max(100),
+  plays: z.number().int().min(1),
+  lastPlayedAt: isoString,
+  updatedAt: isoString,
+})
+
 export const backupJsonSchema = z.object({
   appId: z.literal(APP_ID),
   schemaVersion: z.number().int().min(1),
   exportedAt: z.string(),
   data: z.object({
-    profiles: z.array(z.any()),
-    learningProgress: z.array(z.any()),
+    profiles: z.array(profileRecordSchema),
+    learningProgress: z.array(learningProgressRecordSchema),
     // Data LKPD dari backup lama diterima lalu dibuang (fitur sudah dihentikan).
     lkpd1Submissions: z.array(z.any()).optional(),
     lkpd2Submissions: z.array(z.any()).optional(),
     clippingWorks: z.array(z.any()).optional(),
-    evaluationAttempts: z.array(z.any()),
-    reflections: z.array(z.any()),
-    gameProgress: z.array(z.any()).optional(),
+    evaluationAttempts: z.array(evaluationAttemptRecordSchema),
+    reflections: z.array(reflectionRecordSchema),
+    gameProgress: z.array(gameProgressRecordSchema).optional(),
   }),
 })
 

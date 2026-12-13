@@ -1,4 +1,4 @@
-import { Download, HardDrive, RefreshCw, Trash2, Wifi, WifiOff } from 'lucide-react'
+import { Download, HardDrive, RefreshCw, ShieldCheck, Trash2, Wifi, WifiOff } from 'lucide-react'
 import { useState } from 'react'
 import { Badge } from '@/components/ui/Badge'
 import { Button } from '@/components/ui/Button'
@@ -11,13 +11,20 @@ import {
   DialogHeader,
   DialogTitle,
 } from '@/components/ui/Dialog'
+import { ProgressBar } from '@/components/ui/ProgressBar'
 import { useToast } from '@/components/ui/Toast'
 import { resetLocalData } from '@/db/backupService'
+import { useInstallPrompt } from '@/hooks/useInstallPrompt'
 import { useOnlineStatus } from '@/hooks/useOnlineStatus'
+import { formatBytes, useStorageEstimate } from '@/hooks/useStorageEstimate'
 import { APP_NAME, APP_VERSION, DB_NAME } from '@/utils/constants'
 
 export function AppStatusCard() {
   const online = useOnlineStatus()
+  const { toast } = useToast()
+  const storage = useStorageEstimate()
+  const { canInstall, installed, promptInstall } = useInstallPrompt()
+
   const serviceWorkerActive =
     typeof navigator !== 'undefined' &&
     'serviceWorker' in navigator &&
@@ -37,7 +44,11 @@ export function AppStatusCard() {
     {
       label: 'Service Worker (PWA)',
       value: serviceWorkerActive ? 'Aktif' : 'Belum aktif',
-      badge: <Badge variant={serviceWorkerActive ? 'success' : 'neutral'}>{serviceWorkerActive ? 'Aktif' : 'Menunggu'}</Badge>,
+      badge: (
+        <Badge variant={serviceWorkerActive ? 'success' : 'neutral'}>
+          {serviceWorkerActive ? 'Aktif' : 'Menunggu'}
+        </Badge>
+      ),
     },
     {
       label: 'Penyimpanan data',
@@ -50,6 +61,33 @@ export function AppStatusCard() {
       badge: <Badge variant="neutral">v{APP_VERSION}</Badge>,
     },
   ]
+
+  const requestPersistentStorage = async () => {
+    if (!navigator.storage?.persist) {
+      toast({ title: 'Browser tidak mendukung penyimpanan permanen', variant: 'info' })
+      return
+    }
+    const granted = await navigator.storage.persist()
+    storage.refresh()
+    toast({
+      title: granted ? 'Penyimpanan permanen aktif' : 'Browser menolak penyimpanan permanen',
+      description: granted
+        ? 'Browser diminta tidak menghapus data situs ini secara otomatis.'
+        : 'Tetap buat backup JSON secara berkala.',
+      variant: granted ? 'success' : 'info',
+    })
+  }
+
+  const handleInstall = async () => {
+    const result = await promptInstall()
+    if (result === 'unavailable') {
+      toast({
+        title: 'Belum bisa dipasang',
+        description: 'Buka menu browser lalu pilih "Instal aplikasi" atau "Tambahkan ke layar utama".',
+        variant: 'info',
+      })
+    }
+  }
 
   return (
     <Card>
@@ -69,21 +107,56 @@ export function AppStatusCard() {
             {row.badge}
           </div>
         ))}
-        <div className="flex items-start gap-2 rounded-md bg-primary-50 p-2.5 text-[11px] leading-relaxed text-primary-900">
-          <Download className="mt-0.5 h-3.5 w-3.5 shrink-0" aria-hidden="true" />
-          <span>
-            Pasang aplikasi lewat menu browser (<strong>Instal aplikasi</strong> / <strong>Tambahkan ke
-            layar utama</strong>) agar bisa dibuka offline seperti aplikasi biasa.
-          </span>
+
+        <div className="rounded-md bg-canvas p-2.5">
+          <div className="flex items-center justify-between gap-2 text-xs font-bold text-ink">
+            <span>Terpakai {formatBytes(storage.usage)}</span>
+            <span className="text-ink-muted">Kuota ± {formatBytes(storage.quota)}</span>
+          </div>
+          <ProgressBar
+            value={storage.quota ? (storage.usage / storage.quota) * 100 : 0}
+            className="mt-1.5"
+            tone="success"
+            label="Pemakaian penyimpanan"
+          />
+          <p className="mt-1.5 flex items-center gap-1 text-[11px] text-ink-muted">
+            <ShieldCheck className="h-3 w-3" aria-hidden="true" />
+            {storage.persisted
+              ? 'Penyimpanan permanen aktif.'
+              : 'Penyimpanan permanen belum aktif; browser dapat menghapus data saat ruang menipis.'}
+          </p>
         </div>
-        <button
-          type="button"
-          onClick={() => window.location.reload()}
-          className="flex min-h-[44px] w-full items-center justify-center gap-1.5 rounded-md border border-line text-xs font-semibold text-ink-secondary hover:bg-subtle"
-        >
-          <RefreshCw className="h-3.5 w-3.5" aria-hidden="true" />
+
+        <div className="flex flex-wrap gap-2">
+          <Button size="sm" variant="outline" onClick={() => void requestPersistentStorage()}>
+            <ShieldCheck className="h-4 w-4" aria-hidden="true" />
+            Minta penyimpanan permanen
+          </Button>
+          <Button size="sm" variant="ghost" onClick={storage.refresh}>
+            <RefreshCw className="h-4 w-4" aria-hidden="true" />
+            Perbarui
+          </Button>
+        </div>
+
+        {canInstall && !installed ? (
+          <div className="rounded-md border border-line p-2.5">
+            <p className="text-xs font-bold text-ink">Pasang sebagai aplikasi</p>
+            <p className="text-[11px] text-ink-muted">
+              Akses lebih cepat dan bisa dibuka offline setelah cache awal.
+            </p>
+            <Button size="sm" variant="secondary" className="mt-1.5" onClick={() => void handleInstall()}>
+              <Download className="h-4 w-4" aria-hidden="true" />
+              Pasang aplikasi
+            </Button>
+          </div>
+        ) : installed ? (
+          <p className="text-[11px] font-bold text-success">Aplikasi sudah terpasang di perangkat ini.</p>
+        ) : null}
+
+        <Button size="sm" variant="ghost" className="w-full" onClick={() => window.location.reload()}>
+          <RefreshCw className="h-4 w-4" aria-hidden="true" />
           Muat ulang aplikasi
-        </button>
+        </Button>
       </CardContent>
     </Card>
   )
@@ -100,7 +173,7 @@ export function ResetDataCard() {
       </CardHeader>
       <CardContent>
         <p className="text-xs leading-relaxed text-ink-secondary">
-          Menghapus seluruh progres, jawaban LKPD, nilai, refleksi, dan gambar kliping dari perangkat ini.
+          Menghapus seluruh progres, nilai, refleksi, dan koleksi bintang dari perangkat ini.
         </p>
         <ResetDialog />
       </CardContent>
@@ -144,7 +217,7 @@ function ResetDialog() {
             <DialogTitle>{step === 1 ? 'Reset seluruh data lokal?' : 'Konfirmasi terakhir'}</DialogTitle>
             <DialogDescription>
               {step === 1
-                ? 'Semua progres belajar, jawaban LKPD, nilai evaluasi, refleksi, dan kliping akan dihapus dari perangkat ini.'
+                ? 'Semua progres belajar, nilai evaluasi, refleksi, dan koleksi bintang akan dihapus dari perangkat ini.'
                 : 'Tindakan ini tidak dapat dibatalkan. Pastikan kamu sudah mengekspor backup JSON jika data masih dibutuhkan.'}
             </DialogDescription>
           </DialogHeader>
