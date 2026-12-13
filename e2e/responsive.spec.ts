@@ -12,6 +12,7 @@ const routes = [
   { path: '/materi', label: 'Materi' },
   { path: '/materi/pengantar', label: 'Materi Pengantar' },
   { path: '/modul', label: 'Modul Ajar' },
+  { path: '/aktivitas/pertemuan-1', label: 'Aktivitas' },
   { path: '/evaluasi', label: 'Evaluasi' },
   { path: '/refleksi', label: 'Refleksi' },
   { path: '/glosarium', label: 'Glosarium' },

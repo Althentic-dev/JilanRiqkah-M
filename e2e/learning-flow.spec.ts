@@ -24,6 +24,16 @@ test.describe('Alur belajar siswa', () => {
     await expect(page.getByText('Kartu ditandai paham!').first()).toBeVisible()
   })
 
+  test('aktivitas pertemuan 1 dapat ditandai selesai', async ({ page }) => {
+    await open(page, '/aktivitas/pertemuan-1')
+    await expect(page.getByRole('heading', { name: 'Data Collection', exact: true })).toBeVisible()
+    await page.getByRole('button', { name: 'Tandai halaman selesai' }).click()
+    await expect(page.getByText('Halaman ditandai selesai').first()).toBeVisible()
+
+    await page.goto('/JilanRiqkah-M/#/belajar')
+    await expect(page.getByText('Aktivitas Pertemuan 1')).toBeVisible()
+  })
+
   test('mode guru dapat dibuka dan ditutup dengan Escape', async ({ page }) => {
     await page.goto('/JilanRiqkah-M/#/belajar')
     await page.getByTestId('mode-switch').click()

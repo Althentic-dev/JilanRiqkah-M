@@ -8,6 +8,8 @@ Format mengikuti [Keep a Changelog](https://keepachangelog.com/id/1.1.0/) dan pr
 
 ### Added
 
+- Halaman Aktivitas Discovery Learning Pertemuan 1 dan 2 dengan kartu langkah, klasifikasi SDA interaktif, rantai alur pemanfaatan, checklist gallery walk, dan kesimpulan tersembunyi.
+- Komponen pembelajaran baru: DiscoveryStepCard, ClassifyCards, FlowChain, dan MeetingPlan.
 - Landing page terpisah di `/` dengan hero, sorotan fitur, tujuan pembelajaran, pemahaman bermakna, pertanyaan pemantik, dan tombol instal PWA.
 - Halaman `/belajar` berisi journey map per bagian dengan status dan persentase progres.
 - Materi dipecah menjadi halaman pengantar, klasifikasi, pemanfaatan, dan pelestarian, plus halaman Modul Ajar (`/modul`) dan hub materi dengan flashcards.
