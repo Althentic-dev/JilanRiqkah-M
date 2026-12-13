@@ -1,8 +1,7 @@
 import { useSyncExternalStore } from 'react'
+import { VIEW_MODE_KEY } from '@/utils/constants'
 
 export type AppMode = 'student' | 'teacher'
-
-export const VIEW_MODE_KEY = 'nusaalam_view_mode'
 
 const listeners = new Set<() => void>()
 

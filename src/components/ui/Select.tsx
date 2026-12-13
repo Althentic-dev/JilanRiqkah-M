@@ -32,7 +32,7 @@ export function Select({
         aria-label={ariaLabel}
         className={cn(
           'flex min-h-[44px] w-full items-center justify-between gap-2 rounded-md border border-line bg-surface px-3 py-2 text-left text-sm text-ink',
-          'hover:border-line-strong focus:border-primary-600 focus:outline-none focus:ring-2 focus:ring-primary-600/30',
+          'hover:border-line-strong focus:border-primary-600 focus:outline-none focus:ring-4 focus:ring-primary-100',
           'data-[placeholder]:text-ink-muted disabled:cursor-not-allowed disabled:opacity-50',
           className,
         )}
