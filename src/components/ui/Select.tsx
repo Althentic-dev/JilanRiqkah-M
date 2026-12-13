@@ -8,6 +8,7 @@ export interface SelectOption {
 }
 
 export interface SelectProps {
+  id?: string
   value?: string
   onValueChange?: (value: string) => void
   options: SelectOption[]
@@ -18,6 +19,7 @@ export interface SelectProps {
 }
 
 export function Select({
+  id,
   value,
   onValueChange,
   options,
@@ -29,6 +31,7 @@ export function Select({
   return (
     <SelectPrimitive.Root value={value} onValueChange={onValueChange} disabled={disabled}>
       <SelectPrimitive.Trigger
+        id={id}
         aria-label={ariaLabel}
         className={cn(
           'flex min-h-[44px] w-full items-center justify-between gap-2 rounded-md border border-line bg-surface px-3 py-2 text-left text-sm text-ink',
