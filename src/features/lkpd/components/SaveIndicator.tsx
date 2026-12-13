@@ -24,7 +24,7 @@ export function SaveIndicator({ status, savedAt }: { status: AutosaveStatus; sav
     return (
       <span className="inline-flex items-center gap-1 text-xs font-medium text-danger" role="alert">
         <CircleAlert className="h-3.5 w-3.5" aria-hidden="true" />
-        Gagal menyimpan — coba tombol simpan.
+        Gagal menyimpan. Coba tombol simpan.
       </span>
     )
   }

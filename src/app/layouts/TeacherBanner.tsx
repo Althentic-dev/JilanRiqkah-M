@@ -12,7 +12,7 @@ export function TeacherBanner() {
       <div className="mx-auto flex max-w-content flex-wrap items-center justify-between gap-2 px-4 py-2 sm:px-6">
         <p className="flex min-w-0 items-center gap-2 text-xs font-semibold text-accent-700">
           <GraduationCap className="h-4 w-4 shrink-0" aria-hidden="true" />
-          <span className="truncate">Mode Guru aktif — kunci jawaban &amp; rubrik terlihat</span>
+          <span className="truncate">Mode Guru aktif: kunci jawaban &amp; rubrik terlihat</span>
         </p>
         <div className="flex items-center gap-1">
           <Button asChild variant="ghost" size="sm" className="text-accent-700">

@@ -3,7 +3,7 @@
   "private": true,
   "version": "1.0.0",
   "type": "module",
-  "description": "NusaAlam — Aplikasi pembelajaran IPAS Kelas IV: Sumber Daya Alam dan Pemanfaatannya",
+  "description": "NusaAlam: Aplikasi pembelajaran IPAS Kelas IV tentang Sumber Daya Alam dan Pemanfaatannya",
   "scripts": {
     "dev": "vite",
     "build": "tsc --noEmit && vite build",

@@ -5,11 +5,11 @@ Terima kasih sudah tertarik berkontribusi! NusaAlam adalah aplikasi pembelajaran
 ## Sebelum Memulai
 
 1. Baca [README.md](./README.md) dan dokumen di `docs/`:
-   - [docs/MODUL_AJAR.md](./docs/MODUL_AJAR.md) — **sumber kebenaran seluruh konten pembelajaran**.
-   - [docs/ARCHITECTURE.md](./docs/ARCHITECTURE.md) — arsitektur dan tech stack.
-   - [docs/PRD.md](./docs/PRD.md) dan [docs/SPEC.md](./docs/SPEC.md) — kebutuhan produk dan spesifikasi teknis.
-   - [docs/DESIGN.md](./docs/DESIGN.md) — design system **Aqua & Terra**.
-   - [docs/WORKFLOW.md](./docs/WORKFLOW.md) — alur kerja pengembangan dan Git.
+   - [docs/MODUL_AJAR.md](./docs/MODUL_AJAR.md): **sumber kebenaran seluruh konten pembelajaran**.
+   - [docs/ARCHITECTURE.md](./docs/ARCHITECTURE.md): arsitektur dan tech stack.
+   - [docs/PRD.md](./docs/PRD.md) dan [docs/SPEC.md](./docs/SPEC.md): kebutuhan produk dan spesifikasi teknis.
+   - [docs/DESIGN.md](./docs/DESIGN.md): design system **Aqua & Terra**.
+   - [docs/WORKFLOW.md](./docs/WORKFLOW.md): alur kerja pengembangan dan Git.
 2. Cari issue yang sudah ada sebelum membuka issue baru.
 3. Untuk perubahan besar, buka issue diskusi terlebih dahulu agar arah implementasi disepakati.
 

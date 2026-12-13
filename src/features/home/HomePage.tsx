@@ -53,7 +53,7 @@ export function HomePage() {
       <PageHeader
         eyebrow="Discovery Dashboard"
         title={`Halo, ${profile?.studentName ?? 'Siswa Kelas IV'}!`}
-        description="Mengenal sumber daya alam dan pemanfaatannya dalam kehidupan sehari-hari — IPAS Fase B Kelas IV."
+        description="Mengenal sumber daya alam dan pemanfaatannya dalam kehidupan sehari-hari: IPAS Fase B Kelas IV."
         actions={
           <Button asChild size="md">
             <Link to="/materi">
@@ -232,7 +232,7 @@ export function HomePage() {
 
       <p className="mt-6 text-center text-[11px] leading-relaxed text-ink-muted">
         {moduleIdentity.topic} · {moduleIdentity.phase} {moduleIdentity.grade} · Disusun oleh{' '}
-        {moduleIdentity.author} ({moduleIdentity.npm}) — {moduleIdentity.institution}
+        {moduleIdentity.author} ({moduleIdentity.npm}), {moduleIdentity.institution}
       </p>
     </>
   )

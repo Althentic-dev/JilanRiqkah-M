@@ -1,8 +1,8 @@
-# NusaAlam — Aplikasi Pembelajaran IPAS Kelas IV (Sumber Daya Alam)
+# NusaAlam: Aplikasi Pembelajaran IPAS Kelas IV (Sumber Daya Alam)
 
 Aplikasi web pembelajaran interaktif (*Static Web App + PWA*) untuk mata pelajaran **IPAS Fase B Kelas IV SD** dengan topik **"Mengenal Sumber Daya Alam dan Pemanfaatannya dalam Kehidupan Sehari-hari"** berbasis model **Discovery Learning** (Kurikulum Merdeka).
 
-- **Penyusun Modul Asli:** Jilan Riqkah (NPM: 248620610083 — PGSD)
+- **Penyusun Modul Asli:** Jilan Riqkah (NPM: 248620610083, PGSD)
 - **Identitas Visual:** **Aqua & Terra** (*Cerulean Ocean Blue + Warm Terracotta*)
 - **Penyimpanan Data:** 100% Lokal di browser menggunakan **IndexedDB (Dexie.js)** + Ekspor/Impor JSON manual
 - **Repository:** `https://github.com/Althentic-dev/JilanRiqkah-M`
