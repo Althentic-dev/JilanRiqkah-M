@@ -40,7 +40,7 @@ export function AttemptHistory({ attempts, onSelect }: AttemptHistoryProps) {
             </p>
             <p className="mt-0.5 text-[11px] text-ink-muted">
               PG {attempt.mcqScore}/80 · Uraian{' '}
-              {attempt.isEssayGraded
+              {attempt.status === 'graded'
                 ? `${attempt.essayScores.q1 + attempt.essayScores.q2}/20`
                 : 'menunggu penilaian guru'}
             </p>

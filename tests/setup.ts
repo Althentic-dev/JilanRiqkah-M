@@ -33,6 +33,7 @@ if (!window.ResizeObserver) {
 if (!window.HTMLElement.prototype.scrollIntoView) {
   window.HTMLElement.prototype.scrollIntoView = vi.fn()
 }
+window.scrollTo = vi.fn()
 if (!window.HTMLElement.prototype.hasPointerCapture) {
   window.HTMLElement.prototype.hasPointerCapture = vi.fn()
 }

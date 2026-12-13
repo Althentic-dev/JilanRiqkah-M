@@ -10,6 +10,7 @@ import {
   NotebookPen,
   Puzzle,
   Settings,
+  Trophy,
   UserRound,
   WifiOff,
 } from 'lucide-react'
@@ -47,6 +48,7 @@ const bottomNav: NavItem[] = [
 
 const secondaryNav: NavItem[] = [
   { to: '/modul', label: 'Modul Ajar', icon: BookMarked },
+  { to: '/hasil', label: 'Hasil', icon: Trophy },
   { to: '/refleksi', label: 'Refleksi', icon: NotebookPen },
   { to: '/glosarium', label: 'Glosarium', icon: BookMarked },
   { to: '/guru', label: 'Mode Guru', icon: GraduationCap },
