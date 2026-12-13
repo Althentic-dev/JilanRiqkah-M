@@ -1,0 +1,11 @@
+# CODEOWNERS
+# Pemilik default seluruh repository.
+* @Althentic-dev
+
+# Konten pembelajaran adalah single source of truth dari modul ajar.
+/docs/ @Althentic-dev
+/src/data/ @Althentic-dev
+
+# Konfigurasi deploy dan keamanan.
+/.github/workflows/ @Althentic-dev
+/SECURITY.md @Althentic-dev
