@@ -10,6 +10,8 @@ import {
 } from './database'
 import { backupJsonSchema, type BackupJson } from './schemas'
 
+export const MAX_BACKUP_BYTES = 5 * 1024 * 1024
+
 export async function buildBackup(): Promise<BackupJson> {
   const [profiles, learningProgress, evaluationAttempts, reflections, gameProgress] = await Promise.all([
     db.profiles.toArray(),
@@ -52,44 +54,112 @@ export async function exportBackupFile(): Promise<string> {
   return filename
 }
 
-export interface ImportSummary {
-  profiles: number
-  learningProgress: number
-  evaluationAttempts: number
-  reflections: number
-  gameProgress: number
-}
+export function parseBackupText(text: string): BackupJson {
+  if (new Blob([text]).size > MAX_BACKUP_BYTES) {
+    throw new Error('Ukuran file melebihi batas 5 MB.')
+  }
 
-export async function importBackup(raw: string): Promise<ImportSummary> {
   let parsed: unknown
   try {
-    parsed = JSON.parse(raw)
+    parsed = JSON.parse(text)
   } catch {
     throw new Error('File bukan JSON yang valid.')
   }
 
   const result = backupJsonSchema.safeParse(parsed)
   if (!result.success) {
-    throw new Error('Format backup tidak sesuai. Pastikan file berasal dari aplikasi NusaAlam.')
+    const issues = result.error.issues
+      .slice(0, 5)
+      .map((issue) => `${issue.path.join('.') || 'root'}: ${issue.message}`)
+    throw new Error(`Format backup tidak sesuai. ${issues.join('; ')}`)
   }
-  const backup = result.data
+  return result.data
+}
+
+export type ImportMode = 'merge' | 'replace'
+
+export interface ImportSummary {
+  mode: ImportMode
+  added: number
+  updated: number
+  skipped: number
+  profiles: number
+}
+
+interface MergeableRecord {
+  id?: number | string
+  updatedAt?: string
+  submittedAt?: string
+}
+
+async function mergeStore(
+  storeName: string,
+  records: MergeableRecord[],
+  summary: ImportSummary,
+): Promise<void> {
+  const table = db.table(storeName)
+  for (const record of records) {
+    if (record.id === undefined) continue
+    const existing = (await table.get(record.id)) as MergeableRecord | undefined
+    if (!existing) {
+      await table.add(record)
+      summary.added += 1
+      continue
+    }
+    const incomingStamp = record.updatedAt ?? record.submittedAt ?? ''
+    const existingStamp = existing.updatedAt ?? existing.submittedAt ?? ''
+    if (incomingStamp > existingStamp) {
+      await table.put(record)
+      summary.updated += 1
+    } else {
+      summary.skipped += 1
+    }
+  }
+}
+
+export async function importBackup(raw: string, mode: ImportMode = 'replace'): Promise<ImportSummary> {
+  const backup = parseBackupText(raw)
+  const now = new Date().toISOString()
+
+  const profiles = backup.data.profiles as ProfileRecord[]
+  const learningProgress = backup.data.learningProgress as LearningProgressRecord[]
+  const reflections = backup.data.reflections as ReflectionRecord[]
+  const gameProgress = (backup.data.gameProgress ?? []) as GameProgressRecord[]
+  const attempts = backup.data.evaluationAttempts.map((attempt) => ({
+    ...attempt,
+    status: attempt.status ?? (attempt.isEssayGraded ? 'graded' : 'submitted'),
+    updatedAt: attempt.updatedAt ?? attempt.submittedAt ?? now,
+  })) as EvaluationAttemptRecord[]
+
+  const summary: ImportSummary = { mode, added: 0, updated: 0, skipped: 0, profiles: profiles.length }
 
   await db.transaction(
     'rw',
     [db.profiles, db.learningProgress, db.evaluationAttempts, db.reflections, db.gameProgress],
     async () => {
-      await Promise.all([
-        db.profiles.clear(),
-        db.learningProgress.clear(),
-        db.evaluationAttempts.clear(),
-        db.reflections.clear(),
-        db.gameProgress.clear(),
-      ])
-      await db.profiles.bulkAdd(backup.data.profiles as ProfileRecord[])
-      await db.learningProgress.bulkAdd(backup.data.learningProgress as LearningProgressRecord[])
-      await db.evaluationAttempts.bulkAdd(backup.data.evaluationAttempts as EvaluationAttemptRecord[])
-      await db.reflections.bulkAdd(backup.data.reflections as ReflectionRecord[])
-      await db.gameProgress.bulkAdd((backup.data.gameProgress ?? []) as GameProgressRecord[])
+      if (mode === 'replace') {
+        await Promise.all([
+          db.profiles.clear(),
+          db.learningProgress.clear(),
+          db.evaluationAttempts.clear(),
+          db.reflections.clear(),
+          db.gameProgress.clear(),
+        ])
+        await db.profiles.bulkPut(profiles)
+        await db.learningProgress.bulkPut(learningProgress)
+        await db.evaluationAttempts.bulkPut(attempts)
+        await db.reflections.bulkPut(reflections)
+        await db.gameProgress.bulkPut(gameProgress)
+        summary.added =
+          profiles.length + learningProgress.length + attempts.length + reflections.length + gameProgress.length
+        return
+      }
+
+      await mergeStore('profiles', profiles, summary)
+      await mergeStore('learningProgress', learningProgress, summary)
+      await mergeStore('evaluationAttempts', attempts, summary)
+      await mergeStore('reflections', reflections, summary)
+      await mergeStore('gameProgress', gameProgress, summary)
     },
   )
 
@@ -97,14 +167,7 @@ export async function importBackup(raw: string): Promise<ImportSummary> {
     window.localStorage.removeItem(ACTIVE_PROFILE_KEY)
   }
   await ensureDefaultProfile()
-
-  return {
-    profiles: backup.data.profiles.length,
-    learningProgress: backup.data.learningProgress.length,
-    evaluationAttempts: backup.data.evaluationAttempts.length,
-    reflections: backup.data.reflections.length,
-    gameProgress: (backup.data.gameProgress ?? []).length,
-  }
+  return summary
 }
 
 export async function resetLocalData(): Promise<void> {
