@@ -6,6 +6,12 @@ Format mengikuti [Keep a Changelog](https://keepachangelog.com/id/1.1.0/) dan pr
 
 ## [Unreleased]
 
+## [1.0.1] - 2026-12-13
+
+### Added
+
+- `AGENTS.md` berisi panduan singkat untuk sesi agen berikutnya: perintah, arsitektur, jebakan, testing, dan aturan rilis.
+
 ### Changed
 
 - Scrollbar bawaan browser diganti scrollbar custom bertema Aqua & Terra (WebKit dan Firefox).

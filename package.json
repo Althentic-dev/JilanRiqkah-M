@@ -1,7 +1,7 @@
 {
   "name": "nusaalam",
   "private": true,
-  "version": "1.0.0",
+  "version": "1.0.1",
   "type": "module",
   "description": "NusaAlam: Aplikasi pembelajaran IPAS Kelas IV tentang Sumber Daya Alam dan Pemanfaatannya",
   "scripts": {
