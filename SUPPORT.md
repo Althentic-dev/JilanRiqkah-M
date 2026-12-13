@@ -26,7 +26,6 @@ Butuh bantuan menggunakan atau mengembangkan NusaAlam? Mulai dari sini.
 | Aplikasi tidak bisa offline | Buka sekali sampai selesai dimuat, tunggu service worker aktif (halaman Pengaturan), lalu muat ulang. |
 | Data hilang setelah ganti perangkat | Data bersifat lokal. Ekspor JSON di halaman **Pengaturan** lalu impor di perangkat baru. |
 | Impor JSON gagal | Gunakan file hasil ekspor aplikasi ini (berisi `appId: nusaalam-jilanriqkah-m`), bukan file lain. |
-| Gambar LKPD gagal diunggah | Gunakan JPG/PNG/WebP maksimal 2 MB. |
 
 ## Keamanan
 

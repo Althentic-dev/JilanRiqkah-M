@@ -6,6 +6,10 @@ Format mengikuti [Keep a Changelog](https://keepachangelog.com/id/1.1.0/) dan pr
 
 ## [Unreleased]
 
+### Removed
+
+- Seluruh fitur LKPD (LKPD 1, LKPD 2, LKPD 3 Pengayaan) beserta rute, form, data, tabel IndexedDB, repository, kunci guru, dan test terkait. Database naik ke versi 2: data LKPD dihapus saat migrasi dan field LKPD pada backup lama diabaikan dengan aman.
+
 ## [1.0.1] - 2026-12-13
 
 ### Added
