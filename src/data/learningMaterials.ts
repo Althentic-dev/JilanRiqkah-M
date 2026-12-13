@@ -140,31 +140,40 @@ export interface MaterialSectionMeta {
   number: number
   title: string
   description: string
+  slug: 'pengantar' | 'klasifikasi' | 'pemanfaatan' | 'pelestarian'
 }
 
 export const materialSections: MaterialSectionMeta[] = [
   {
     id: 'materi-1',
     number: 1,
+    slug: 'pengantar',
     title: 'Pengertian Sumber Daya Alam (SDA)',
     description: 'Apa itu SDA dan mengapa manusia tidak dapat hidup tanpanya.',
   },
   {
     id: 'materi-2',
     number: 2,
+    slug: 'klasifikasi',
     title: 'Pengelompokan Sumber Daya Alam',
     description: 'SDA hayati vs non-hayati, serta dapat vs tidak dapat diperbarui.',
   },
   {
     id: 'materi-3',
     number: 3,
+    slug: 'pemanfaatan',
     title: 'Pemanfaatan SDA dalam Kehidupan Sehari-hari',
     description: 'Pangan, sandang, papan, serta energi & transportasi.',
   },
   {
     id: 'materi-4',
     number: 4,
+    slug: 'pelestarian',
     title: 'Upaya Pelestarian Sumber Daya Alam',
     description: 'Reboisasi, hemat energi, 3R, tebang pilih, dan pengolahan limbah.',
   },
 ]
+
+export function getMaterialBySlug(slug: string): MaterialSectionMeta | undefined {
+  return materialSections.find((section) => section.slug === slug)
+}
