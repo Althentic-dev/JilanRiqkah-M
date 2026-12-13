@@ -7,6 +7,7 @@ import {
   Layers,
   Leaf,
   NotebookPen,
+  Puzzle,
   Quote,
   UserRound,
 } from 'lucide-react'
@@ -28,6 +29,7 @@ const iconMap: Record<JourneyIcon, typeof BookOpen> = {
   layers: Layers,
   award: Award,
   notebook: NotebookPen,
+  puzzle: Puzzle,
 }
 
 const statusMeta: Record<

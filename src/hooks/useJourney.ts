@@ -5,7 +5,7 @@ import { db } from '@/db/database'
 import { FLASHCARDS_PROGRESS_ID } from '@/db/repositories/progressRepository'
 
 export type JourneyStatus = 'not_started' | 'in_progress' | 'completed'
-export type JourneyIcon = 'book' | 'layers' | 'award' | 'notebook'
+export type JourneyIcon = 'book' | 'layers' | 'award' | 'notebook' | 'puzzle'
 
 export interface JourneyItem {
   key: string
@@ -74,6 +74,29 @@ export function useJourney(): JourneySummary | undefined {
       icon: 'layers',
     }
 
+    const activityItems: JourneyItem[] = [
+      {
+        key: 'aktivitas:pertemuan-1',
+        title: 'Aktivitas Pertemuan 1',
+        description: 'Klasifikasi jenis dan sifat SDA.',
+        to: '/aktivitas/pertemuan-1',
+        group: 'Aktivitas',
+        status: completedIds.has('aktivitas:pertemuan-1') ? 'completed' : 'not_started',
+        progressPercent: completedIds.has('aktivitas:pertemuan-1') ? 100 : 0,
+        icon: 'puzzle',
+      },
+      {
+        key: 'aktivitas:pertemuan-2',
+        title: 'Aktivitas Pertemuan 2',
+        description: 'Pemanfaatan SDA dan gallery walk.',
+        to: '/aktivitas/pertemuan-2',
+        group: 'Aktivitas',
+        status: completedIds.has('aktivitas:pertemuan-2') ? 'completed' : 'not_started',
+        progressPercent: completedIds.has('aktivitas:pertemuan-2') ? 100 : 0,
+        icon: 'puzzle',
+      },
+    ]
+
     const evaluationItem: JourneyItem = {
       key: 'evaluasi',
       title: 'Evaluasi Sumatif',
@@ -97,7 +120,7 @@ export function useJourney(): JourneySummary | undefined {
       icon: 'notebook',
     }
 
-    const items = [...materialItems, flashcardItem, evaluationItem, reflectionItem]
+    const items = [...materialItems, flashcardItem, ...activityItems, evaluationItem, reflectionItem]
     const overallPercent = Math.round(
       items.reduce((sum, item) => sum + item.progressPercent, 0) / items.length,
     )

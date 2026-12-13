@@ -7,6 +7,7 @@ import {
   Home,
   Menu,
   NotebookPen,
+  Puzzle,
   Settings,
   UserRound,
   WifiOff,
@@ -31,6 +32,7 @@ interface NavItem {
 const mainNav: NavItem[] = [
   { to: '/belajar', label: 'Belajar', icon: Home },
   { to: '/materi', label: 'Materi', icon: BookOpen },
+  { to: '/aktivitas/pertemuan-1', label: 'Aktivitas', icon: Puzzle },
   { to: '/evaluasi', label: 'Evaluasi', icon: Award },
 ]
 
