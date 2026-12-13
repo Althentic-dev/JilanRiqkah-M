@@ -29,8 +29,11 @@ export interface EvaluationAttemptRecord {
   mcqScore: number
   essayScores: { q1: number; q2: number }
   totalScore: number
-  isEssayGraded: boolean
+  status: 'in_progress' | 'submitted' | 'graded'
+  feedback?: string
   submittedAt: string
+  updatedAt: string
+  gradedAt?: string
 }
 
 export interface ReflectionRecord {
@@ -80,6 +83,21 @@ export class NusaAlamDatabase extends Dexie {
     this.version(3).stores({
       gameProgress: 'id, profileId, gameKey, bestStars, updatedAt',
     })
+
+    // v4: status attempt evaluasi (in_progress, submitted, graded) dan umpan balik guru.
+    this.version(4)
+      .stores({
+        evaluationAttempts: '++id, submittedAt, totalScore, status',
+      })
+      .upgrade(async (transaction) => {
+        await transaction
+          .table('evaluationAttempts')
+          .toCollection()
+          .modify((row: { status?: string; isEssayGraded?: boolean; submittedAt?: string; updatedAt?: string }) => {
+            if (!row.status) row.status = row.isEssayGraded ? 'graded' : 'submitted'
+            if (!row.updatedAt) row.updatedAt = row.submittedAt ?? new Date().toISOString()
+          })
+      })
   }
 }
 
