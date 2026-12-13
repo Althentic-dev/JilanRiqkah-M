@@ -171,22 +171,3 @@ export const mcqAnswerKey = mcqQuestions.map((question) => ({
   id: question.id,
   answer: question.correctOption,
 }))
-
-export const lkpdAnswerKeys = [
-  {
-    worksheet: 'LKPD 1 Kegiatan A',
-    key: '1. Hayati, Dapat; 2. Non-Hayati, Tidak Dapat; 3. Non-Hayati, Dapat; 4. Hayati, Dapat; 5. Non-Hayati, Tidak Dapat.',
-  },
-  {
-    worksheet: 'LKPD 1 Kegiatan B',
-    key: 'Jawaban bervariasi (Pagar besi -> biji besi -> tidak dapat; Buku tulis -> serat kayu -> dapat).',
-  },
-  {
-    worksheet: 'LKPD 1 Kegiatan C',
-    key: '(1) Karena dapat dikembangbiakkan/dipulihkan kembali oleh alam. (2) Hasil tambang akan habis dan terjadi krisis energi.',
-  },
-  {
-    worksheet: 'LKPD 2 Kegiatan A & B',
-    key: 'A: Penebangan hutan liar; Bencana longsor & krisis air. B: 1-b, 2-a, 3-c.',
-  },
-]

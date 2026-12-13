@@ -1,5 +1,4 @@
 import Dexie, { type Table } from 'dexie'
-import type { SdaOrigin, SdaRenewability } from '@/data/types'
 import { ACTIVE_PROFILE_KEY, DB_NAME } from '@/utils/constants'
 
 export interface ProfileRecord {
@@ -16,42 +15,6 @@ export interface LearningProgressRecord {
   id: string
   completed: boolean
   masteredCardIds: string[]
-  updatedAt: string
-}
-
-export interface Lkpd1SubmissionRecord {
-  id: 'lkpd-1'
-  groupName: string
-  classDate: string
-  members: [string, string, string, string]
-  activityA: Record<string, { origin?: SdaOrigin; renewability?: SdaRenewability }>
-  activityB: Array<{ no: number; item: string; source: string; nature: string }>
-  activityC: { q1: string; q2: string }
-  checkedScoreA?: number
-  updatedAt: string
-}
-
-export interface Lkpd2SubmissionRecord {
-  id: 'lkpd-2'
-  groupName: string
-  classDate: string
-  activityA: { q1: string; q2: string }
-  activityB: Record<string, 'a' | 'b' | 'c' | ''>
-  activityC: [string, string, string]
-  checkedScoreB?: number
-  updatedAt: string
-}
-
-export interface ClippingWorkRecord {
-  id: 'lkpd-3'
-  studentName: string
-  classDate: string
-  hayatiImageDataUrl: string
-  hayatiDescription: string
-  nonHayatiImageDataUrl: string
-  nonHayatiDescription: string
-  selfRubricCategoryScore?: number
-  selfRubricNeatnessScore?: number
   updatedAt: string
 }
 
@@ -78,9 +41,6 @@ export interface ReflectionRecord {
 export class NusaAlamDatabase extends Dexie {
   profiles!: Table<ProfileRecord, number>
   learningProgress!: Table<LearningProgressRecord, string>
-  lkpd1Submissions!: Table<Lkpd1SubmissionRecord, string>
-  lkpd2Submissions!: Table<Lkpd2SubmissionRecord, string>
-  clippingWorks!: Table<ClippingWorkRecord, string>
   evaluationAttempts!: Table<EvaluationAttemptRecord, number>
   reflections!: Table<ReflectionRecord, string>
 
@@ -94,6 +54,13 @@ export class NusaAlamDatabase extends Dexie {
       clippingWorks: 'id, updatedAt',
       evaluationAttempts: '++id, submittedAt, totalScore',
       reflections: 'id, updatedAt',
+    })
+
+    // v2: fitur LKPD dihentikan. Tabel lama dihapus dari IndexedDB setelah migrasi.
+    this.version(2).stores({
+      lkpd1Submissions: null,
+      lkpd2Submissions: null,
+      clippingWorks: null,
     })
   }
 }

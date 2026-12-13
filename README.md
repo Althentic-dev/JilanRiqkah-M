@@ -13,12 +13,8 @@ Aplikasi web pembelajaran interaktif (*Static Web App + PWA*) untuk mata pelajar
 
 - **Beranda & Discovery Dashboard**: Progres belajar 6 milestone, Tujuan Pembelajaran (TP 1–4), Pemahaman Bermakna, Pertanyaan Pemantik, Profil Pelajar Pancasila, serta alur Pertemuan 1 & 2.
 - **Materi & Flashcards SDA**: Bahan ajar lengkap (Pengertian, Klasifikasi Hayati vs Non-Hayati & Dapat vs Tidak Dapat Diperbarui, Pemanfaatan 4 Bidang Kebutuhan, dan 5 Upaya Pelestarian) disertai kartu *flashcards* interaktif.
-- **LKPD Interaktif (LKPD 1, 2, dan 3 Pengayaan)**:
-  - **LKPD 1**: Tabel klasifikasi 5 benda alam, observasi benda di sekolah, dan pertanyaan reflektif.
-  - **LKPD 2**: Analisis Studi Kasus *"Desa Asri"*, penjodohan SDA dengan hasil pemanfaatan, dan *Action Plan* hemat SDA.
-  - **LKPD 3 (Pengayaan)**: Ruang karya Kliping Visual SDA (Hayati & Non-Hayati) dengan penyimpanan gambar lokal dan rubrik penilaian.
 - **Evaluasi Sumatif**: 10 soal Pilihan Ganda (penilaian otomatis `× 8 = 80`) + 2 soal Uraian (maks `20`) dengan Nilai Akhir maksimal `100`.
-- **Mode Guru**: Skenario pembelajaran 2 pertemuan, Kunci Jawaban Evaluasi Sumatif & LKPD 1–2, Pedoman Penskoran, serta Rubrik Sikap, Kliping, dan Presentasi/*Gallery Walk*.
+- **Mode Guru**: Skenario pembelajaran 2 pertemuan, Kunci Jawaban Evaluasi Sumatif, Pedoman Penskoran, serta Rubrik Sikap, Kliping, dan Presentasi/*Gallery Walk*.
 - **Glosarium, Daftar Pustaka, Refleksi, & Offline PWA**: Dapat diinstal dan digunakan secara penuh tanpa koneksi internet.
 
 ---

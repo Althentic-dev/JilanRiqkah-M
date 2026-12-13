@@ -2,27 +2,20 @@ import { ACTIVE_PROFILE_KEY, APP_ID, SCHEMA_VERSION } from '@/utils/constants'
 import {
   db,
   ensureDefaultProfile,
-  type ClippingWorkRecord,
   type EvaluationAttemptRecord,
   type LearningProgressRecord,
-  type Lkpd1SubmissionRecord,
-  type Lkpd2SubmissionRecord,
   type ProfileRecord,
   type ReflectionRecord,
 } from './database'
 import { backupJsonSchema, type BackupJson } from './schemas'
 
 export async function buildBackup(): Promise<BackupJson> {
-  const [profiles, learningProgress, lkpd1Submissions, lkpd2Submissions, clippingWorks, evaluationAttempts, reflections] =
-    await Promise.all([
-      db.profiles.toArray(),
-      db.learningProgress.toArray(),
-      db.lkpd1Submissions.toArray(),
-      db.lkpd2Submissions.toArray(),
-      db.clippingWorks.toArray(),
-      db.evaluationAttempts.toArray(),
-      db.reflections.toArray(),
-    ])
+  const [profiles, learningProgress, evaluationAttempts, reflections] = await Promise.all([
+    db.profiles.toArray(),
+    db.learningProgress.toArray(),
+    db.evaluationAttempts.toArray(),
+    db.reflections.toArray(),
+  ])
 
   return {
     appId: APP_ID,
@@ -31,9 +24,6 @@ export async function buildBackup(): Promise<BackupJson> {
     data: {
       profiles,
       learningProgress,
-      lkpd1Submissions,
-      lkpd2Submissions,
-      clippingWorks,
       evaluationAttempts,
       reflections,
     },
@@ -62,9 +52,6 @@ export async function exportBackupFile(): Promise<string> {
 export interface ImportSummary {
   profiles: number
   learningProgress: number
-  lkpd1Submissions: number
-  lkpd2Submissions: number
-  clippingWorks: number
   evaluationAttempts: number
   reflections: number
 }
@@ -85,30 +72,16 @@ export async function importBackup(raw: string): Promise<ImportSummary> {
 
   await db.transaction(
     'rw',
-    [
-      db.profiles,
-      db.learningProgress,
-      db.lkpd1Submissions,
-      db.lkpd2Submissions,
-      db.clippingWorks,
-      db.evaluationAttempts,
-      db.reflections,
-    ],
+    [db.profiles, db.learningProgress, db.evaluationAttempts, db.reflections],
     async () => {
       await Promise.all([
         db.profiles.clear(),
         db.learningProgress.clear(),
-        db.lkpd1Submissions.clear(),
-        db.lkpd2Submissions.clear(),
-        db.clippingWorks.clear(),
         db.evaluationAttempts.clear(),
         db.reflections.clear(),
       ])
       await db.profiles.bulkAdd(backup.data.profiles as ProfileRecord[])
       await db.learningProgress.bulkAdd(backup.data.learningProgress as LearningProgressRecord[])
-      await db.lkpd1Submissions.bulkAdd(backup.data.lkpd1Submissions as Lkpd1SubmissionRecord[])
-      await db.lkpd2Submissions.bulkAdd(backup.data.lkpd2Submissions as Lkpd2SubmissionRecord[])
-      await db.clippingWorks.bulkAdd(backup.data.clippingWorks as ClippingWorkRecord[])
       await db.evaluationAttempts.bulkAdd(backup.data.evaluationAttempts as EvaluationAttemptRecord[])
       await db.reflections.bulkAdd(backup.data.reflections as ReflectionRecord[])
     },
@@ -122,9 +95,6 @@ export async function importBackup(raw: string): Promise<ImportSummary> {
   return {
     profiles: backup.data.profiles.length,
     learningProgress: backup.data.learningProgress.length,
-    lkpd1Submissions: backup.data.lkpd1Submissions.length,
-    lkpd2Submissions: backup.data.lkpd2Submissions.length,
-    clippingWorks: backup.data.clippingWorks.length,
     evaluationAttempts: backup.data.evaluationAttempts.length,
     reflections: backup.data.reflections.length,
   }

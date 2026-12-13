@@ -4,8 +4,6 @@ import { materialSections } from '@/data/learningMaterials'
 export interface ProgressInput {
   completedMaterialIds: string[]
   masteredCardIds: string[]
-  lkpd1Saved: boolean
-  lkpd2Saved: boolean
   evaluationAttempts: number
   studentReflectionSaved: boolean
 }
@@ -46,20 +44,6 @@ export function computeProgressSummary(input: ProgressInput): ProgressSummary {
       description: `${masteredCards}/${flashcards.length} kartu dipahami`,
       completed: masteredCards >= FLASHCARDS_MASTERY_TARGET,
       to: '/materi',
-    },
-    {
-      id: 'lkpd-1',
-      label: 'LKPD 1',
-      description: input.lkpd1Saved ? 'Sudah dikerjakan & tersimpan' : 'Klasifikasi & observasi SDA',
-      completed: input.lkpd1Saved,
-      to: '/lkpd',
-    },
-    {
-      id: 'lkpd-2',
-      label: 'LKPD 2',
-      description: input.lkpd2Saved ? 'Sudah dikerjakan & tersimpan' : 'Studi kasus Desa Asri',
-      completed: input.lkpd2Saved,
-      to: '/lkpd',
     },
     {
       id: 'evaluasi',
