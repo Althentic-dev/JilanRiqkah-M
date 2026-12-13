@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" role="img" aria-label="NusaAlam">
+  <defs>
+    <linearGradient id="sea" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#0C4A6E" />
+      <stop offset="1" stop-color="#0284C7" />
+    </linearGradient>
+    <linearGradient id="terra" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#F59E0B" />
+      <stop offset="1" stop-color="#EA580C" />
+    </linearGradient>
+  </defs>
+  <rect width="512" height="512" rx="112" fill="url(#sea)" />
+  <circle cx="384" cy="128" r="36" fill="#F59E0B" opacity="0.95" />
+  <path d="M0 356 L150 210 L262 322 L342 242 L512 412 L512 512 L0 512 Z" fill="url(#terra)" />
+  <path d="M0 432 L512 432 L512 512 L0 512 Z" fill="#0C4A6E" opacity="0.35" />
+  <path
+    d="M256 84 C256 84 164 204 164 278 a92 92 0 0 0 184 0 C348 204 256 84 256 84 Z"
+    fill="#F0F9FF"
+  />
+  <path
+    d="M256 148 C256 148 208 218 208 262 a48 48 0 0 0 96 0 C304 218 256 148 256 148 Z"
+    fill="#0284C7"
+    opacity="0.35"
+  />
+</svg>
