@@ -1,171 +1,141 @@
 import {
+  ArrowRight,
   Award,
   BookOpen,
-  Brain,
   ChevronRight,
   ClipboardCheck,
-  Compass,
-  GraduationCap,
-  HeartHandshake,
+  Layers,
   Leaf,
   NotebookPen,
-  Palette,
   Quote,
-  Sparkles,
-  Target,
+  UserRound,
 } from 'lucide-react'
 import { Link } from 'react-router-dom'
 import { PageHeader } from '@/components/common/PageHeader'
-import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from '@/components/ui/Accordion'
 import { Badge } from '@/components/ui/Badge'
 import { Button } from '@/components/ui/Button'
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/Card'
-import {
-  assessmentPlan,
-  followUpPlan,
-  guidingQuestions,
-  learningObjectives,
-  meaningfulUnderstanding,
-  moduleIdentity,
-  pancasilaProfile,
-} from '@/data/moduleInfo'
+import { ProgressBar, ProgressRing } from '@/components/ui/ProgressBar'
+import { Skeleton } from '@/components/common/LoadingState'
+import { assessmentPlan, followUpPlan } from '@/data/moduleInfo'
 import { wiseMessage } from '@/data/learningMaterials'
 import { useActiveProfile } from '@/hooks/useActiveProfile'
-import { useProgressSummary } from '@/hooks/useProgressSummary'
-import { HeroSummary } from './HeroSummary'
+import { useJourney, type JourneyIcon, type JourneyStatus } from '@/hooks/useJourney'
 import { MeetingExplorer } from './MeetingExplorer'
 
-const quickActions = [
-  { to: '/materi', label: 'Materi & Flashcards', icon: BookOpen, tone: 'bg-primary-50 text-primary-700' },
-  { to: '/evaluasi', label: 'Evaluasi Sumatif', icon: Award, tone: 'bg-accent-50 text-accent-700' },
-  { to: '/refleksi', label: 'Refleksi Belajar', icon: NotebookPen, tone: 'bg-nonhayati-soft text-nonhayati' },
-]
+const iconMap: Record<JourneyIcon, typeof BookOpen> = {
+  book: BookOpen,
+  layers: Layers,
+  award: Award,
+  notebook: NotebookPen,
+}
 
-const pancasilaIcons = [Sparkles, HeartHandshake, Brain, Palette]
+const statusMeta: Record<
+  JourneyStatus,
+  { label: string; variant: 'neutral' | 'accent' | 'success' }
+> = {
+  not_started: { label: 'Belum dimulai', variant: 'neutral' },
+  in_progress: { label: 'Sedang dikerjakan', variant: 'accent' },
+  completed: { label: 'Selesai', variant: 'success' },
+}
 
 export function HomePage() {
   const profile = useActiveProfile()
-  const progress = useProgressSummary()
+  const journey = useJourney()
+
+  const groups = journey ? [...new Set(journey.items.map((item) => item.group))] : []
 
   return (
     <>
       <PageHeader
-        eyebrow="Discovery Dashboard"
+        eyebrow="Peta perjalanan"
         title={`Halo, ${profile?.studentName ?? 'Siswa Kelas IV'}!`}
-        description="Mengenal sumber daya alam dan pemanfaatannya dalam kehidupan sehari-hari: IPAS Fase B Kelas IV."
+        description="Lanjutkan petualanganmu mengenal sumber daya alam. Semua progres tersimpan di perangkat ini."
         actions={
           <Button asChild size="md">
-            <Link to="/materi">
-              Mulai belajar
-              <ChevronRight className="h-4 w-4" aria-hidden="true" />
+            <Link to={journey?.nextItem.to ?? '/materi'}>
+              {journey ? `Lanjutkan: ${journey.nextItem.title}` : 'Mulai belajar'}
+              <ArrowRight className="h-4 w-4" aria-hidden="true" />
             </Link>
           </Button>
         }
       />
 
-      <div className="grid gap-4 lg:grid-cols-3">
-        <div className="lg:col-span-2">
-          <HeroSummary profile={profile} progress={progress} />
-        </div>
-        <div className="grid grid-cols-2 gap-3 lg:grid-cols-1 xl:grid-cols-2">
-          {quickActions.map((action) => (
-            <Link
-              key={action.to}
-              to={action.to}
-              className="group flex min-h-[44px] flex-col justify-between gap-2 rounded-lg border border-line bg-surface p-3.5 shadow-card transition-all hover:-translate-y-0.5 hover:border-primary-100 hover:shadow-elevated"
-            >
-              <span className={`flex h-9 w-9 items-center justify-center rounded-md ${action.tone}`}>
-                <action.icon className="h-4 w-4" aria-hidden="true" />
+      <Card variant="hero" className="mb-5 p-5 sm:p-6">
+        <div className="flex flex-wrap items-center justify-between gap-4">
+          <div className="min-w-0">
+            <p className="text-xs font-bold uppercase tracking-wide text-primary-100">Progres keseluruhan</p>
+            <p className="mt-0.5 text-3xl font-bold">{journey?.overallPercent ?? 0}%</p>
+            <p className="mt-1 text-xs text-primary-100">
+              {journey ? `${journey.completedCount} dari ${journey.items.length} bagian selesai` : 'Memuat progres…'}
+            </p>
+            <div className="mt-3 flex flex-wrap items-center gap-1.5 text-[11px] text-white">
+              <span className="inline-flex items-center gap-1 rounded-pill bg-white/15 px-2 py-1">
+                <UserRound className="h-3 w-3" aria-hidden="true" />
+                {profile?.groupName ?? 'Kelompok 1'}
               </span>
-              <span className="text-xs font-bold leading-snug text-ink">{action.label}</span>
-            </Link>
+              <span className="rounded-pill bg-white/15 px-2 py-1">Kelas {profile?.className ?? 'IV'}</span>
+              {profile?.absentNumber ? (
+                <span className="rounded-pill bg-white/15 px-2 py-1">No. {profile.absentNumber}</span>
+              ) : null}
+            </div>
+          </div>
+          <ProgressRing value={journey?.overallPercent ?? 0} label="Progres keseluruhan" />
+        </div>
+      </Card>
+
+      {journey ? (
+        <div className="space-y-6">
+          {groups.map((group) => (
+            <section key={group} aria-labelledby={`journey-${group}`}>
+              <h2
+                id={`journey-${group}`}
+                className="mb-2 text-xs font-bold uppercase tracking-wider text-ink-muted"
+              >
+                {group}
+              </h2>
+              <div className="grid gap-2.5 sm:grid-cols-2 xl:grid-cols-3">
+                {journey.items
+                  .filter((item) => item.group === group)
+                  .map((item) => {
+                    const Icon = iconMap[item.icon]
+                    const meta = statusMeta[item.status]
+                    return (
+                      <Link
+                        key={item.key}
+                        to={item.to}
+                        className="group flex min-w-0 flex-col rounded-lg border border-line bg-surface p-3.5 shadow-card transition hover:-translate-y-0.5 hover:border-primary-100 hover:shadow-elevated"
+                      >
+                        <div className="flex items-start justify-between gap-2">
+                          <span className="inline-flex h-9 w-9 shrink-0 items-center justify-center rounded-md bg-primary-50 text-primary-700">
+                            <Icon className="h-4 w-4" aria-hidden="true" />
+                          </span>
+                          <Badge variant={meta.variant}>{meta.label}</Badge>
+                        </div>
+                        <h3 className="mt-2 text-sm font-bold leading-snug text-ink group-hover:underline">
+                          {item.title}
+                        </h3>
+                        <p className="mt-0.5 flex-1 text-xs leading-relaxed text-ink-muted">
+                          {item.description}
+                        </p>
+                        <div className="mt-3 flex items-center justify-between gap-2">
+                          <ProgressBar value={item.progressPercent} className="flex-1" />
+                          <span className="text-[11px] font-bold text-ink-muted">{item.progressPercent}%</span>
+                        </div>
+                      </Link>
+                    )
+                  })}
+              </div>
+            </section>
           ))}
         </div>
-      </div>
-
-      <div className="mt-5 grid gap-5 lg:grid-cols-2">
-        <Card>
-          <CardHeader>
-            <CardTitle className="flex items-center gap-2">
-              <Target className="h-4 w-4 text-primary-600" aria-hidden="true" />
-              Tujuan Pembelajaran
-            </CardTitle>
-          </CardHeader>
-          <CardContent>
-            <ol className="space-y-2.5">
-              {learningObjectives.map((objective, index) => (
-                <li key={objective} className="flex gap-2.5 text-sm leading-relaxed text-ink-secondary">
-                  <span className="mt-0.5 flex h-6 w-6 shrink-0 items-center justify-center rounded-full bg-primary-50 text-[11px] font-bold text-primary-700">
-                    TP{index + 1}
-                  </span>
-                  <span>{objective}</span>
-                </li>
-              ))}
-            </ol>
-          </CardContent>
-        </Card>
-
-        <div className="flex flex-col gap-5">
-          <Card variant="highlight">
-            <CardHeader>
-              <CardTitle className="flex items-center gap-2">
-                <Compass className="h-4 w-4 text-accent-600" aria-hidden="true" />
-                Pemahaman Bermakna
-              </CardTitle>
-            </CardHeader>
-            <CardContent className="text-sm leading-relaxed text-ink-secondary">{meaningfulUnderstanding}</CardContent>
-          </Card>
-
-          <Card>
-            <CardHeader>
-              <CardTitle className="flex items-center gap-2">
-                <Sparkles className="h-4 w-4 text-accent-600" aria-hidden="true" />
-                Pertanyaan Pemantik
-              </CardTitle>
-            </CardHeader>
-            <CardContent>
-              <Accordion type="single" collapsible className="flex flex-col gap-2">
-                {guidingQuestions.map((question, index) => (
-                  <AccordionItem key={question} value={`q-${index}`}>
-                    <AccordionTrigger>Pemantik {index + 1}</AccordionTrigger>
-                    <AccordionContent>
-                      <p className="mb-2 font-medium text-ink">“{question}”</p>
-                      <p className="text-xs text-ink-muted">
-                        Diskusikan bersama kelompokmu, lalu temukan jawabannya di bagian Materi.
-                      </p>
-                    </AccordionContent>
-                  </AccordionItem>
-                ))}
-              </Accordion>
-            </CardContent>
-          </Card>
+      ) : (
+        <div className="grid gap-2.5 sm:grid-cols-2 xl:grid-cols-3">
+          {[0, 1, 2, 3, 4, 5].map((item) => (
+            <Skeleton key={item} className="h-36" />
+          ))}
         </div>
-      </div>
-
-      <Card className="mt-5">
-        <CardHeader>
-          <CardTitle className="flex items-center gap-2">
-            <HeartHandshake className="h-4 w-4 text-primary-600" aria-hidden="true" />
-            Profil Pelajar Pancasila
-          </CardTitle>
-        </CardHeader>
-        <CardContent className="grid gap-3 sm:grid-cols-2">
-          {pancasilaProfile.map((dimension, index) => {
-            const Icon = pancasilaIcons[index] ?? Sparkles
-            return (
-              <div key={dimension.dimension} className="rounded-md border border-line bg-canvas p-3">
-                <p className="flex items-center gap-2 text-sm font-bold text-ink">
-                  <span className="flex h-8 w-8 items-center justify-center rounded-md bg-primary-50 text-primary-700">
-                    <Icon className="h-4 w-4" aria-hidden="true" />
-                  </span>
-                  {dimension.dimension}
-                </p>
-                <p className="mt-1.5 text-xs leading-relaxed text-ink-secondary">{dimension.manifestation}</p>
-              </div>
-            )
-          })}
-        </CardContent>
-      </Card>
+      )}
 
       <div className="mt-5 grid gap-5 lg:grid-cols-3">
         <Card className="lg:col-span-2">
@@ -205,12 +175,6 @@ export function HomePage() {
                   <strong className="text-ink">Remedial:</strong> {followUpPlan.remedial}
                 </p>
               </div>
-              <Button asChild variant="outline" size="sm" className="w-full">
-                <Link to="/guru">
-                  <GraduationCap className="h-4 w-4" aria-hidden="true" />
-                  Panduan lengkap di Mode Guru
-                </Link>
-              </Button>
             </CardContent>
           </Card>
 
@@ -229,9 +193,9 @@ export function HomePage() {
         </div>
       </div>
 
-      <p className="mt-6 text-center text-[11px] leading-relaxed text-ink-muted">
-        {moduleIdentity.topic} · {moduleIdentity.phase} {moduleIdentity.grade} · Disusun oleh{' '}
-        {moduleIdentity.author} ({moduleIdentity.npm}), {moduleIdentity.institution}
+      <p className="mt-6 flex items-center justify-center gap-1 text-center text-[11px] leading-relaxed text-ink-muted">
+        <ChevronRight className="h-3 w-3" aria-hidden="true" />
+        Progres tersimpan otomatis di perangkat ini. Tidak ada akun atau sinkronisasi cloud.
       </p>
     </>
   )
