@@ -1,35 +1,28 @@
 import { useLiveQuery } from 'dexie-react-hooks'
-import { ArrowLeft, CircleCheck, CircleX, GraduationCap, Save } from 'lucide-react'
-import { useState } from 'react'
-import { LoadingState, ErrorState } from '@/components/common/LoadingState'
+import { ArrowLeft, CircleCheck, CircleX, GraduationCap } from 'lucide-react'
+import { ErrorState, LoadingState } from '@/components/common/LoadingState'
 import { Badge } from '@/components/ui/Badge'
 import { Button } from '@/components/ui/Button'
-import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/Card'
-import { Field } from '@/components/ui/FormField'
-import { NumberStepper } from '@/components/ui/NumberStepper'
+import { Card, CardContent } from '@/components/ui/Card'
 import { ProgressRing } from '@/components/ui/ProgressBar'
-import { useToast } from '@/components/ui/Toast'
 import { essayQuestions, mcqQuestions } from '@/data/evaluationQuestions'
 import { db } from '@/db/database'
-import { gradeEssay } from '@/db/repositories/evaluationRepository'
 import { useAppMode } from '@/hooks/useAppMode'
 import { cn } from '@/utils/cn'
 import { formatDateTimeId } from '@/utils/formatters'
+import { EssayGradingForm } from './EssayGradingForm'
 
 type Option = 'A' | 'B' | 'C' | 'D'
 const optionKeys: Option[] = ['A', 'B', 'C', 'D']
 
 interface EvaluationResultProps {
   attemptId: number
-  onBack: () => void
+  onBack?: () => void
 }
 
 export function EvaluationResult({ attemptId, onBack }: EvaluationResultProps) {
   const attempt = useLiveQuery(() => db.evaluationAttempts.get(attemptId), [attemptId])
   const { isTeacher } = useAppMode()
-  const { toast } = useToast()
-  const [scoreOverride, setScoreOverride] = useState<{ q1: string; q2: string } | null>(null)
-  const [saving, setSaving] = useState(false)
 
   if (attempt === undefined) return <LoadingState label="Memuat hasil evaluasi…" />
   if (!attempt) {
@@ -38,46 +31,37 @@ export function EvaluationResult({ attemptId, onBack }: EvaluationResultProps) {
         title="Riwayat percobaan tidak ditemukan"
         description="Data percobaan ini mungkin sudah dihapus atau direset. Kembali ke daftar riwayat untuk melihat percobaan lain."
         action={
-          <Button variant="outline" className="mt-2" onClick={onBack}>
-            <ArrowLeft className="h-4 w-4" aria-hidden="true" />
-            Kembali
-          </Button>
+          onBack ? (
+            <Button variant="outline" className="mt-2" onClick={onBack}>
+              <ArrowLeft className="h-4 w-4" aria-hidden="true" />
+              Kembali
+            </Button>
+          ) : undefined
         }
       />
     )
   }
 
-  const scores = scoreOverride ?? {
-    q1: String(attempt.essayScores.q1),
-    q2: String(attempt.essayScores.q2),
-  }
-
-  const handleGrade = async () => {
-    const q1 = Number(scores.q1)
-    const q2 = Number(scores.q2)
-    if (!Number.isFinite(q1) || !Number.isFinite(q2) || q1 < 0 || q1 > 10 || q2 < 0 || q2 > 10) {
-      toast({ title: 'Skor tidak valid', description: 'Isi skor 0–10 untuk tiap soal uraian.', variant: 'error' })
-      return
-    }
-    if (attempt.id === undefined) return
-    setSaving(true)
-    try {
-      await gradeEssay(attempt.id, q1, q2)
-      setScoreOverride(null)
-      toast({ title: 'Skor uraian tersimpan', description: 'Nilai akhir diperbarui otomatis.', variant: 'success' })
-    } finally {
-      setSaving(false)
-    }
-  }
+  const graded = attempt.status === 'graded'
+  const essayTotal = attempt.essayScores.q1 + attempt.essayScores.q2
 
   return (
     <div className="space-y-4">
       <div className="flex flex-wrap items-center justify-between gap-2">
-        <Button variant="outline" size="sm" onClick={onBack}>
-          <ArrowLeft className="h-4 w-4" aria-hidden="true" />
-          Kembali
-        </Button>
-        <Badge variant="primary">{formatDateTimeId(attempt.submittedAt)}</Badge>
+        {onBack ? (
+          <Button variant="outline" size="sm" onClick={onBack}>
+            <ArrowLeft className="h-4 w-4" aria-hidden="true" />
+            Kembali
+          </Button>
+        ) : (
+          <p className="text-sm font-bold text-ink">Hasil Evaluasi</p>
+        )}
+        <div className="flex flex-wrap gap-1.5">
+          <Badge variant={graded ? 'success' : 'warning'}>
+            {graded ? 'Sudah dinilai' : 'Uraian menunggu guru'}
+          </Badge>
+          <Badge variant="primary">{formatDateTimeId(attempt.submittedAt || attempt.updatedAt)}</Badge>
+        </div>
       </div>
 
       <Card variant="hero">
@@ -91,7 +75,7 @@ export function EvaluationResult({ attemptId, onBack }: EvaluationResultProps) {
             <div className="mt-2 flex flex-wrap gap-1.5 text-xs">
               <span className="rounded-pill bg-white/15 px-2.5 py-1">PG: {attempt.mcqScore}/80</span>
               <span className="rounded-pill bg-white/15 px-2.5 py-1">
-                Uraian: {attempt.isEssayGraded ? `${attempt.essayScores.q1 + attempt.essayScores.q2}/20` : 'menunggu guru'}
+                Uraian: {graded ? `${essayTotal}/20` : 'menunggu guru'}
               </span>
               <span className="rounded-pill bg-white/15 px-2.5 py-1">Nilai akhir: {attempt.totalScore}/100</span>
             </div>
@@ -100,43 +84,23 @@ export function EvaluationResult({ attemptId, onBack }: EvaluationResultProps) {
         </CardContent>
       </Card>
 
+      {attempt.feedback ? (
+        <Card variant="highlight">
+          <CardContent>
+            <p className="text-sm font-bold text-ink">Umpan balik guru</p>
+            <p className="mt-1 text-sm leading-relaxed text-ink-secondary">{attempt.feedback}</p>
+          </CardContent>
+        </Card>
+      ) : null}
+
       {isTeacher ? (
         <Card>
-          <CardHeader>
-            <CardTitle className="flex items-center gap-2">
+          <CardContent>
+            <p className="mb-2 flex items-center gap-2 text-sm font-bold text-ink">
               <GraduationCap className="h-4 w-4 text-accent-600" aria-hidden="true" />
               Penilaian Uraian (Mode Guru)
-            </CardTitle>
-          </CardHeader>
-          <CardContent className="space-y-3">
-            <div className="grid gap-3 sm:grid-cols-2">
-              <Field label="Skor Uraian 1 (0–10)" htmlFor="grade-q1">
-                <NumberStepper
-                  id="grade-q1"
-                  label="skor uraian 1"
-                  value={scores.q1}
-                  onChange={(next) => setScoreOverride({ ...scores, q1: next })}
-                  min={0}
-                  max={10}
-                  step={0.5}
-                />
-              </Field>
-              <Field label="Skor Uraian 2 (0–10)" htmlFor="grade-q2">
-                <NumberStepper
-                  id="grade-q2"
-                  label="skor uraian 2"
-                  value={scores.q2}
-                  onChange={(next) => setScoreOverride({ ...scores, q2: next })}
-                  min={0}
-                  max={10}
-                  step={0.5}
-                />
-              </Field>
-            </div>
-            <Button size="sm" onClick={() => void handleGrade()} isLoading={saving}>
-              <Save className="h-4 w-4" aria-hidden="true" />
-              Simpan Skor Uraian
-            </Button>
+            </p>
+            <EssayGradingForm attempt={attempt} />
           </CardContent>
         </Card>
       ) : null}
@@ -185,7 +149,9 @@ export function EvaluationResult({ attemptId, onBack }: EvaluationResultProps) {
                       >
                         <strong>{option}.</strong> {question.options[option]}
                         {isCorrect ? <span className="ml-1 font-bold text-success">✓ kunci</span> : null}
-                        {isUser && !isCorrect ? <span className="ml-1 font-bold text-danger">· jawabanmu</span> : null}
+                        {isUser && !isCorrect ? (
+                          <span className="ml-1 font-bold text-danger">· jawabanmu</span>
+                        ) : null}
                       </div>
                     )
                   })}
@@ -221,8 +187,8 @@ export function EvaluationResult({ attemptId, onBack }: EvaluationResultProps) {
                     </span>
                     {question.question}
                   </p>
-                  <Badge variant={attempt.isEssayGraded ? 'success' : 'warning'}>
-                    {attempt.isEssayGraded ? `Skor ${score}/10` : 'Menunggu guru'}
+                  <Badge variant={graded ? 'success' : 'warning'}>
+                    {graded ? `Skor ${score}/10` : 'Menunggu guru'}
                   </Badge>
                 </div>
                 <div className="mt-2 space-y-2 text-xs leading-relaxed">

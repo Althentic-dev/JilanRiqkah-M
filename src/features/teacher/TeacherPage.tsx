@@ -1,6 +1,7 @@
 import {
   Award,
   BookOpenCheck,
+  ClipboardCheck,
   ClipboardList,
   GraduationCap,
   KeyRound,
@@ -31,6 +32,7 @@ import { allRubrics, rubricScoreHeaders } from '@/data/rubricsData'
 import { useAppMode } from '@/hooks/useAppMode'
 import { MeetingExplorer } from '@/features/home/MeetingExplorer'
 import { TeacherModePrompt } from './TeacherModePrompt'
+import { TeacherGradingPanel } from './TeacherGradingPanel'
 
 const identityRows: Array<[string, string]> = [
   ['Nama Penyusun', moduleIdentity.author],
@@ -86,6 +88,10 @@ export function TeacherPage() {
           <TabsTrigger value="rubrik">
             <Table2 className="hidden h-4 w-4 sm:block" aria-hidden="true" />
             Rubrik
+          </TabsTrigger>
+          <TabsTrigger value="penilaian">
+            <ClipboardCheck className="hidden h-4 w-4 sm:block" aria-hidden="true" />
+            Penilaian
           </TabsTrigger>
         </TabsList>
 
@@ -297,6 +303,10 @@ export function TeacherPage() {
               </CardContent>
             </Card>
           ))}
+        </TabsContent>
+
+        <TabsContent value="penilaian">
+          <TeacherGradingPanel />
         </TabsContent>
       </Tabs>
     </>
