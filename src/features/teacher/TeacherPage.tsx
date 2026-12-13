@@ -23,7 +23,6 @@ import {
 } from '@/data/moduleInfo'
 import {
   essayQuestions,
-  lkpdAnswerKeys,
   mcqAnswerKey,
   mcqQuestions,
   scoringGuideline,
@@ -259,22 +258,6 @@ export function TeacherPage() {
                   </p>
                 </div>
               ))}
-            </CardContent>
-          </Card>
-
-          <Card>
-            <CardHeader>
-              <CardTitle>Kunci LKPD 1 &amp; LKPD 2</CardTitle>
-            </CardHeader>
-            <CardContent>
-              <dl className="divide-y divide-line">
-                {lkpdAnswerKeys.map((item) => (
-                  <div key={item.worksheet} className="py-2.5 first:pt-0 last:pb-0">
-                    <dt className="text-xs font-bold text-ink">{item.worksheet}</dt>
-                    <dd className="mt-0.5 text-xs leading-relaxed text-ink-secondary">{item.key}</dd>
-                  </div>
-                ))}
-              </dl>
             </CardContent>
           </Card>
         </TabsContent>

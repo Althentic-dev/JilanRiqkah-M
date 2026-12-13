@@ -37,7 +37,6 @@ import { MeetingExplorer } from './MeetingExplorer'
 
 const quickActions = [
   { to: '/materi', label: 'Materi & Flashcards', icon: BookOpen, tone: 'bg-primary-50 text-primary-700' },
-  { to: '/lkpd', label: 'LKPD Interaktif', icon: ClipboardCheck, tone: 'bg-hayati-soft text-hayati' },
   { to: '/evaluasi', label: 'Evaluasi Sumatif', icon: Award, tone: 'bg-accent-50 text-accent-700' },
   { to: '/refleksi', label: 'Refleksi Belajar', icon: NotebookPen, tone: 'bg-nonhayati-soft text-nonhayati' },
 ]

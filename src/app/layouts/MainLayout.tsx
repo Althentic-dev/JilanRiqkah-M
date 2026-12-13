@@ -2,7 +2,6 @@ import {
   Award,
   BookMarked,
   BookOpen,
-  ClipboardCheck,
   Droplets,
   GraduationCap,
   Home,
@@ -32,7 +31,6 @@ interface NavItem {
 const mainNav: NavItem[] = [
   { to: '/', label: 'Beranda', icon: Home, end: true },
   { to: '/materi', label: 'Materi', icon: BookOpen },
-  { to: '/lkpd', label: 'LKPD', icon: ClipboardCheck },
   { to: '/evaluasi', label: 'Evaluasi', icon: Award },
 ]
 
