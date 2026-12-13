@@ -1,0 +1,19 @@
+# Normalisasi line ending mengikuti platform checkout.
+* text=auto
+
+# File biner: jangan diubah atau di-diff sebagai teks.
+*.png binary
+*.jpg binary
+*.jpeg binary
+*.webp binary
+*.ico binary
+*.pdf binary
+*.woff binary
+*.woff2 binary
+
+# File generated.
+package-lock.json -diff linguist-generated=true
+dist/** linguist-generated=true
+
+# Dokumentasi.
+*.md text diff=markdown

@@ -1,0 +1,45 @@
+# Changelog
+
+Semua perubahan penting pada proyek NusaAlam didokumentasikan di file ini.
+
+Format mengikuti [Keep a Changelog](https://keepachangelog.com/id/1.1.0/) dan proyek ini menggunakan [Semantic Versioning](https://semver.org/lang/id/).
+
+## [1.0.0] - 2026-12-13
+
+Rilis stabil pertama aplikasi NusaAlam.
+
+### Added
+
+- **Beranda Discovery Dashboard**: profil belajar lokal, hero progres 6 milestone, tujuan pembelajaran TP 1–4, pemahaman bermakna, pertanyaan pemantik, Profil Pelajar Pancasila, alur Pertemuan 1–2, rencana asesmen, dan pesan bijak.
+- **Materi & Flashcards**: seluruh bahan ajar Lampiran A, 18 kartu SDA bolak-balik dengan filter kategori, penanda paham, dan tombol pelajari lagi.
+- **LKPD Interaktif**:
+  - LKPD 1: klasifikasi 5 benda alam dengan cek kunci, observasi 3 benda sekolah, dan 2 pertanyaan refleksi.
+  - LKPD 2: studi kasus Desa Asri, 2 pertanyaan analisis, penjodohan SDA–pemanfaatan via Custom Select, dan Action Plan 3 langkah.
+  - LKPD 3 (Pengayaan): kliping visual dengan unggah gambar hayati/non-hayati, validasi maks 2 MB, kompresi canvas, deskripsi pemanfaatan, dan rubrik.
+- **Evaluasi Sumatif**: 10 soal pilihan ganda + 2 uraian, skor PG otomatis (×8, maks 80), penilaian uraian oleh guru (maks 20), nilai akhir maks 100, riwayat percobaan, kunci, dan pembahasan.
+- **Refleksi Peserta Didik & Guru** tersimpan lokal.
+- **Glosarium & Daftar Pustaka**: 8 istilah dengan pencarian real-time dan 3 referensi resmi.
+- **Mode Guru**: skenario pembelajaran, rencana asesmen, kunci jawaban, pedoman penskoran, dan seluruh rubrik penilaian.
+- **Pengaturan**: edit profil lokal, ekspor/impor backup JSON tervalidasi Zod, reset data dua tahap, serta status PWA/offline dan versi aplikasi.
+- **PWA offline**: manifest, service worker Workbox, precache app shell, dan ikon PWA.
+- Design system **Aqua & Terra** dengan 13 komponen UI custom berbasis Radix UI dan Lucide.
+- Dukungan responsif Desktop 1280×800, Tablet 768×1024, dan Mobile 375×812 dengan touch target ≥44px.
+- Rangkaian test: unit, component (React Testing Library + fake-indexeddb), dan E2E Playwright.
+- Workflow GitHub Actions untuk lint, typecheck, test, build, dan deploy ke GitHub Pages.
+- Dokumentasi proyek di `docs/` dan file komunitas: `CONTRIBUTING.md`, `CODE_OF_CONDUCT.md`, `SECURITY.md`, `SUPPORT.md`, `CHANGELOG.md`, serta `.github/CODEOWNERS`.
+
+### Changed
+
+- Versi aplikasi dan `package.json` dinaikkan ke `1.0.0`.
+- Lisensi proyek ditetapkan sebagai **All Rights Reserved**.
+
+### Notes
+
+- Rilis tag `v0.1.0` merupakan rilis awal dan digantikan oleh `v1.0.0`.
+
+## [0.1.0] - 2026-12-13
+
+### Added
+
+- Implementasi awal NusaAlam: 8 rute aplikasi, penyimpanan lokal IndexedDB (Dexie), token desain Aqua & Terra, UI kit custom, dan konfigurasi PWA/GitHub Pages.
+- Baseline dokumentasi proyek dari modul ajar IPAS Kelas IV.
