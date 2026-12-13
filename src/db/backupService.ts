@@ -3,6 +3,7 @@ import {
   db,
   ensureDefaultProfile,
   type EvaluationAttemptRecord,
+  type GameProgressRecord,
   type LearningProgressRecord,
   type ProfileRecord,
   type ReflectionRecord,
@@ -10,11 +11,12 @@ import {
 import { backupJsonSchema, type BackupJson } from './schemas'
 
 export async function buildBackup(): Promise<BackupJson> {
-  const [profiles, learningProgress, evaluationAttempts, reflections] = await Promise.all([
+  const [profiles, learningProgress, evaluationAttempts, reflections, gameProgress] = await Promise.all([
     db.profiles.toArray(),
     db.learningProgress.toArray(),
     db.evaluationAttempts.toArray(),
     db.reflections.toArray(),
+    db.gameProgress.toArray(),
   ])
 
   return {
@@ -26,6 +28,7 @@ export async function buildBackup(): Promise<BackupJson> {
       learningProgress,
       evaluationAttempts,
       reflections,
+      gameProgress,
     },
   }
 }
@@ -54,6 +57,7 @@ export interface ImportSummary {
   learningProgress: number
   evaluationAttempts: number
   reflections: number
+  gameProgress: number
 }
 
 export async function importBackup(raw: string): Promise<ImportSummary> {
@@ -72,18 +76,20 @@ export async function importBackup(raw: string): Promise<ImportSummary> {
 
   await db.transaction(
     'rw',
-    [db.profiles, db.learningProgress, db.evaluationAttempts, db.reflections],
+    [db.profiles, db.learningProgress, db.evaluationAttempts, db.reflections, db.gameProgress],
     async () => {
       await Promise.all([
         db.profiles.clear(),
         db.learningProgress.clear(),
         db.evaluationAttempts.clear(),
         db.reflections.clear(),
+        db.gameProgress.clear(),
       ])
       await db.profiles.bulkAdd(backup.data.profiles as ProfileRecord[])
       await db.learningProgress.bulkAdd(backup.data.learningProgress as LearningProgressRecord[])
       await db.evaluationAttempts.bulkAdd(backup.data.evaluationAttempts as EvaluationAttemptRecord[])
       await db.reflections.bulkAdd(backup.data.reflections as ReflectionRecord[])
+      await db.gameProgress.bulkAdd((backup.data.gameProgress ?? []) as GameProgressRecord[])
     },
   )
 
@@ -97,6 +103,7 @@ export async function importBackup(raw: string): Promise<ImportSummary> {
     learningProgress: backup.data.learningProgress.length,
     evaluationAttempts: backup.data.evaluationAttempts.length,
     reflections: backup.data.reflections.length,
+    gameProgress: (backup.data.gameProgress ?? []).length,
   }
 }
 

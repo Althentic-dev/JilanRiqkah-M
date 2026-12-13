@@ -43,6 +43,7 @@ export const backupJsonSchema = z.object({
     clippingWorks: z.array(z.any()).optional(),
     evaluationAttempts: z.array(z.any()),
     reflections: z.array(z.any()),
+    gameProgress: z.array(z.any()).optional(),
   }),
 })
 

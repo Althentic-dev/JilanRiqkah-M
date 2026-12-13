@@ -42,6 +42,7 @@ describe('migrasi database v1 ke v2 (penghapusan LKPD)', () => {
 
     expect(upgraded.tables.map((table) => table.name).sort()).toEqual([
       'evaluationAttempts',
+      'gameProgress',
       'learningProgress',
       'profiles',
       'reflections',

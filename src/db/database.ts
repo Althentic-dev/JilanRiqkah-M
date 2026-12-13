@@ -1,4 +1,5 @@
 import Dexie, { type Table } from 'dexie'
+import type { GameKey } from '@/data/types'
 import { ACTIVE_PROFILE_KEY, DB_NAME } from '@/utils/constants'
 
 export interface ProfileRecord {
@@ -38,11 +39,23 @@ export interface ReflectionRecord {
   updatedAt: string
 }
 
+export interface GameProgressRecord {
+  id: string
+  profileId: number
+  gameKey: GameKey
+  bestStars: number
+  bestScore: number
+  plays: number
+  lastPlayedAt: string
+  updatedAt: string
+}
+
 export class NusaAlamDatabase extends Dexie {
   profiles!: Table<ProfileRecord, number>
   learningProgress!: Table<LearningProgressRecord, string>
   evaluationAttempts!: Table<EvaluationAttemptRecord, number>
   reflections!: Table<ReflectionRecord, string>
+  gameProgress!: Table<GameProgressRecord, string>
 
   constructor(name = DB_NAME) {
     super(name)
@@ -61,6 +74,11 @@ export class NusaAlamDatabase extends Dexie {
       lkpd1Submissions: null,
       lkpd2Submissions: null,
       clippingWorks: null,
+    })
+
+    // v3: koleksi bintang Media Digital.
+    this.version(3).stores({
+      gameProgress: 'id, profileId, gameKey, bestStars, updatedAt',
     })
   }
 }
