@@ -8,6 +8,8 @@ Format mengikuti [Keep a Changelog](https://keepachangelog.com/id/1.1.0/) dan pr
 
 ### Added
 
+- Media Digital: hub tantangan, Roda Putar, Detektif SDA, Cocokkan Pasangan, dan Kuis Tantangan dengan sistem bintang, poin, koleksi bintang, lencana pencapaian, sertifikat cetak, serta sound toggle.
+- Tabel `gameProgress` (Dexie v3) dan hook progres/result/sound untuk menyimpan bintang terbaik per tantangan.
 - Halaman Aktivitas Discovery Learning Pertemuan 1 dan 2 dengan kartu langkah, klasifikasi SDA interaktif, rantai alur pemanfaatan, checklist gallery walk, dan kesimpulan tersembunyi.
 - Komponen pembelajaran baru: DiscoveryStepCard, ClassifyCards, FlowChain, dan MeetingPlan.
 - Landing page terpisah di `/` dengan hero, sorotan fitur, tujuan pembelajaran, pemahaman bermakna, pertanyaan pemantik, dan tombol instal PWA.

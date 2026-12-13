@@ -3,6 +3,7 @@ import {
   BookMarked,
   BookOpen,
   Droplets,
+  Gamepad2,
   GraduationCap,
   Home,
   Menu,
@@ -33,6 +34,14 @@ const mainNav: NavItem[] = [
   { to: '/belajar', label: 'Belajar', icon: Home },
   { to: '/materi', label: 'Materi', icon: BookOpen },
   { to: '/aktivitas/pertemuan-1', label: 'Aktivitas', icon: Puzzle },
+  { to: '/media', label: 'Media Digital', icon: Gamepad2 },
+  { to: '/evaluasi', label: 'Evaluasi', icon: Award },
+]
+
+const bottomNav: NavItem[] = [
+  { to: '/belajar', label: 'Belajar', icon: Home },
+  { to: '/materi', label: 'Materi', icon: BookOpen },
+  { to: '/media', label: 'Media', icon: Gamepad2 },
   { to: '/evaluasi', label: 'Evaluasi', icon: Award },
 ]
 
@@ -153,7 +162,7 @@ export function MainLayout() {
         aria-label="Navigasi bawah"
       >
         <div className="flex items-stretch gap-1 px-2 pb-1 pt-1">
-          {mainNav.slice(0, 2).map((item) => (
+          {bottomNav.slice(0, 2).map((item) => (
             <NavLink key={item.to} to={item.to} end={item.end} className={({ isActive }) => navClass(isActive, 'bottom')}>
               <item.icon className="h-5 w-5" aria-hidden="true" />
               {item.label}
@@ -168,7 +177,7 @@ export function MainLayout() {
             <Menu className="h-5 w-5" aria-hidden="true" />
             Menu
           </button>
-          {mainNav.slice(2).map((item) => (
+          {bottomNav.slice(2).map((item) => (
             <NavLink key={item.to} to={item.to} className={({ isActive }) => navClass(isActive, 'bottom')}>
               <item.icon className="h-5 w-5" aria-hidden="true" />
               {item.label}

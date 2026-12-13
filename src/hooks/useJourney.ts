@@ -3,9 +3,10 @@ import { flashcards } from '@/data/flashcardsData'
 import { materialSections } from '@/data/learningMaterials'
 import { db } from '@/db/database'
 import { FLASHCARDS_PROGRESS_ID } from '@/db/repositories/progressRepository'
+import { CERTIFICATE_STAR_THRESHOLD, MAX_TOTAL_STARS } from '@/utils/games'
 
 export type JourneyStatus = 'not_started' | 'in_progress' | 'completed'
-export type JourneyIcon = 'book' | 'layers' | 'award' | 'notebook' | 'puzzle'
+export type JourneyIcon = 'book' | 'layers' | 'award' | 'notebook' | 'puzzle' | 'gamepad'
 
 export interface JourneyItem {
   key: string
@@ -31,10 +32,11 @@ function materialStatus(completed: boolean): JourneyStatus {
 
 export function useJourney(): JourneySummary | undefined {
   return useLiveQuery(async () => {
-    const [progressRecords, attemptCount, studentReflection] = await Promise.all([
+    const [progressRecords, attemptCount, studentReflection, gameRecords] = await Promise.all([
       db.learningProgress.toArray(),
       db.evaluationAttempts.count(),
       db.reflections.get('student'),
+      db.gameProgress.toArray(),
     ])
 
     const completedIds = new Set(
@@ -97,6 +99,23 @@ export function useJourney(): JourneySummary | undefined {
       },
     ]
 
+    const totalStars = gameRecords.reduce((total, record) => total + record.bestStars, 0)
+    const mediaItem: JourneyItem = {
+      key: 'media',
+      title: 'Media Digital & Bintang',
+      description: `${totalStars}/${MAX_TOTAL_STARS} bintang dikumpulkan.`,
+      to: '/media',
+      group: 'Media Digital',
+      status:
+        totalStars >= CERTIFICATE_STAR_THRESHOLD
+          ? 'completed'
+          : totalStars > 0
+            ? 'in_progress'
+            : 'not_started',
+      progressPercent: Math.round((totalStars / MAX_TOTAL_STARS) * 100),
+      icon: 'gamepad',
+    }
+
     const evaluationItem: JourneyItem = {
       key: 'evaluasi',
       title: 'Evaluasi Sumatif',
@@ -120,7 +139,14 @@ export function useJourney(): JourneySummary | undefined {
       icon: 'notebook',
     }
 
-    const items = [...materialItems, flashcardItem, ...activityItems, evaluationItem, reflectionItem]
+    const items = [
+      ...materialItems,
+      flashcardItem,
+      ...activityItems,
+      mediaItem,
+      evaluationItem,
+      reflectionItem,
+    ]
     const overallPercent = Math.round(
       items.reduce((sum, item) => sum + item.progressPercent, 0) / items.length,
     )

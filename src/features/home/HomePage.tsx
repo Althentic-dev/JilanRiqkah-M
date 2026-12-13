@@ -4,6 +4,7 @@ import {
   BookOpen,
   ChevronRight,
   ClipboardCheck,
+  Gamepad2,
   Layers,
   Leaf,
   NotebookPen,
@@ -30,6 +31,7 @@ const iconMap: Record<JourneyIcon, typeof BookOpen> = {
   award: Award,
   notebook: NotebookPen,
   puzzle: Puzzle,
+  gamepad: Gamepad2,
 }
 
 const statusMeta: Record<
