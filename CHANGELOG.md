@@ -6,6 +6,15 @@ Format mengikuti [Keep a Changelog](https://keepachangelog.com/id/1.1.0/) dan pr
 
 ## [Unreleased]
 
+### Added
+
+- Landing page dengan quick menu pill (Beranda, Materi, Petualangan Game, Kuis Tantangan, Koleksi Bintang, Sertifikat, toggle suara), ringkasan bintang/poin, form nama yang langsung memperbarui profil lokal, dan CTA Mulai Petualangan.
+- Test komponen dan E2E untuk penyimpanan nama dari landing serta navigasi quick menu.
+
+### Changed
+
+- `SoundToggle` kini mendukung label yang selalu tampil dan dapat diberi gaya tambahan.
+
 ## [2.0.0] - 2026-12-14
 
 Rilis besar: struktur aplikasi mengikuti acuan HilwaM, fitur LKPD dihentikan, dan Media Digital ditambahkan.
