@@ -8,6 +8,20 @@ async function open(page: Page, hash: string) {
 }
 
 test.describe('Alur belajar siswa', () => {
+  test('landing menyimpan nama dan membuka dashboard', async ({ page }) => {
+    await page.goto('/JilanRiqkah-M/')
+    await expect(page.getByRole('heading', { level: 1 })).toContainText('Siapa namamu')
+    await page.getByLabel('Nama petualang').fill('Petualang E2E')
+    await page.getByRole('button', { name: 'Mulai Petualangan' }).click()
+    await expect(page.getByRole('heading', { level: 1 })).toContainText('Halo, Petualang E2E')
+  })
+
+  test('quick menu landing membuka halaman materi', async ({ page }) => {
+    await page.goto('/JilanRiqkah-M/')
+    await page.getByRole('link', { name: 'Materi', exact: true }).click()
+    await expect(page.getByRole('heading', { level: 1 })).toContainText('Materi & Flashcards SDA')
+  })
+
   test('materi dan flashcards tersimpan', async ({ page }) => {
     await page.goto('/JilanRiqkah-M/#/belajar')
     await expect(page.getByRole('heading', { level: 1 })).toContainText('Halo')
